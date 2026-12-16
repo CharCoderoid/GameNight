@@ -7,6 +7,9 @@ function App() {
 
   return (
     <>
+    <header>
+      <div className="title"> Game Night </div>
+    </header>
     <Board/>
     </>
   )
