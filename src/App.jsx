@@ -9,8 +9,8 @@ import Dice from './components/dice'
 function App() {
   const [page, setPage] = useState('board')
   const [players, setPlayers] = useState([
-    { id: 1, role:"Host", name: 'Kelly', symbol: '🐰', points: 0, coins: 10, hp: 100, row: 3, col: 2, inv:["stool", "chair", "mouse", "computer"]},
-    { id: 2, role:"Player", name: 'Alice', symbol: '🐼', points: 0, coins: 10, hp: 100, row: 2, col: 2, inv:["sword", "shield"]},
+    { id: 1, playing: false, role:"Host", name: 'Kelly', symbol: '🐰', points: 0, coins: 10, hp: 100, row: 3, col: 2, inv:["stool", "chair", "mouse", "computer"]},
+    { id: 2, playing: true, role:"Player", name: 'Alice', symbol: '🐼', points: 0, coins: 10, hp: 100, row: 2, col: 2, inv:["sword", "shield"]},
   ])
 
   const currPlayer = players[1];
