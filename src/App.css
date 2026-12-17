@@ -11,10 +11,14 @@ body {
    color: black;
 }
 
-h1{
-    margin: 0.5rem;
+h1, h2{
     text-align: center;
 }
+
+h1{
+    margin: 0.5rem;
+}
+
 
 header, nav button {
     color: #522600;
@@ -42,7 +46,7 @@ nav {
 
     button{
         display: inline-block;
-        margin-inline: 0.5rem;
+        margin-inline: 0.95rem;
         background: none;
         border: none;
         text-decoration: none;
