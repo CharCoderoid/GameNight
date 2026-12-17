@@ -65,3 +65,24 @@ h2{
     background-color: #000000;
     color: #ffffff;
 }
+
+/* Dice */
+.dice-page {
+    min-height: calc(100vh - 10rem);
+    display: grid;
+    place-items: center;
+}
+
+.die{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffbc7d;
+    font-size: 5rem;
+    width: 20rem;
+    height: 20rem;
+}
+
+.rollerBtn{
+    padding: 0.75rem;
+}

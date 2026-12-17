@@ -9,8 +9,8 @@ import Dice from './components/dice'
 function App() {
   const [page, setPage] = useState('board')
   const [players, setPlayers] = useState([
-    { id: 1, playing: false, role:"Host", name: 'Kelly', symbol: '🐰', points: 0, coins: 10, hp: 100, row: 3, col: 2, inv:["stool", "chair", "mouse", "computer"]},
-    { id: 2, playing: true, role:"Player", name: 'Alice', symbol: '🐼', points: 0, coins: 10, hp: 100, row: 2, col: 2, inv:["sword", "shield"]},
+    { id: 1, playing: false, role:"Host", name: 'Kelly', symbol: '🐰', points: 0, coins: 10, hp: 100, row: 3, col: 2, inv:["stool", "chair", "mouse", "computer"], turn: 0},
+    { id: 2, playing: true, role:"Player", name: 'Alice', symbol: '🐼', points: 0, coins: 10, hp: 100, row: 2, col: 2, inv:["sword", "shield"], turn: 0},
   ])
 
   const currPlayer = players[1];
@@ -22,17 +22,17 @@ function App() {
       <nav>
         <button onClick={() => setPage('board')}>Board</button>
         <button onClick={() => setPage('card')}>Player Card</button>
-        <button onClick={() => setPage('wheel')}>Wheel Spinner</button>
         <button onClick={() => setPage('dice')}>Dice</button>
+        <button onClick={() => setPage('wheel')}>Wheel Spinner</button>
         <button onClick={() => setPage('scoreboard')}>Scoreboard</button>
       </nav>
     </header>
     <main>
       {page === 'board' && <Board rows={5} columns={5} players={players}/>} 
       {page === 'card' && <Card player={currPlayer}/>} 
-      {page === 'scoreboard' && <Scoreboard/>} 
+      {page === 'dice' && <Dice player={currPlayer} setPlayers={setPlayers}/>} 
       {page === 'wheel' && <Wheel/>} 
-      {page === 'dice' && <Dice/>} 
+      {page === 'scoreboard' && <Scoreboard/>} 
     </main>
     </>
   )
