@@ -1,7 +1,7 @@
 import '../components.css'
 
 function Tile({player}){
-    return <button className='tile'> {player ? player.symbol : 'x'}</button>;
+    return <button className='tile'> {player ? player.symbol : ''}</button>;
 }
 
 function Board({rows=5, columns=5, players}) {
@@ -14,7 +14,7 @@ function Board({rows=5, columns=5, players}) {
                 return(
                 <div className="row" key={rowIndex}>
                     {row.map((_, colIndex) => {
-                        const playerHere = players.find( (p) => p.row === rowIndex && p.col === colIndex ); 
+                        const playerHere = players.find( (p) => p.row === rowIndex && p.col === colIndex && p.playing); 
                         return( <Tile key={`${rowIndex} - ${colIndex}`}  player={playerHere}/>);
                     })}
                 </div>
