@@ -40,6 +40,7 @@ function Dice({player, setPlayers}) {
 
     return (
         <div className="dice-page">
+            <h1>Dice</h1>
             <RollDice rollCount={rollCount} onceRolled={handleOnceRolled}/>
             <button onClick={() => setRollCount(c => c + 1)} className="rollerBtn">Roll</button>
         </div>
