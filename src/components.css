@@ -20,8 +20,3 @@
     margin: .5rem;
 }
 
-.row:after {
-    clear: both;
-    content: "";
-    display: table;
-}

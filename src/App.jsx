@@ -10,7 +10,7 @@ function App() {
     <header>
       <div className="title"> Game Night </div>
     </header>
-    <Board/>
+    <Board rows="3" columns="3"/>
     </>
   )
 }
