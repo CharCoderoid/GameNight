@@ -3,10 +3,8 @@ import './App.css'
 import Board from './components/board'
 
 function App() {
-  const [count, setCount] = useState(0)
     const [players, setPlayers] = useState([
-    { id: 1, name: 'Alex', symbol: '🦊', row: 0, col: 2},
-    { id: 2, name: 'Sam', symbol: '🐸',  row: 1, col: 2 },
+    { id: 1, name: 'Kelly', symbol: '🐰', points: 0, coins: 10, xp: 100, row: 2, col: 2},
   ])
 
   return (
