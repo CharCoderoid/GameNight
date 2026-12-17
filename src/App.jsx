@@ -22,9 +22,9 @@ function App() {
       <nav>
         <button onClick={() => setPage('board')}>Board</button>
         <button onClick={() => setPage('card')}>Player Card</button>
-        <button onClick={() => setPage('scoreboard')}>Scoreboard</button>
         <button onClick={() => setPage('wheel')}>Wheel Spinner</button>
         <button onClick={() => setPage('dice')}>Dice</button>
+        <button onClick={() => setPage('scoreboard')}>Scoreboard</button>
       </nav>
     </header>
     <main>
