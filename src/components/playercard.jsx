@@ -4,7 +4,7 @@ function Card({ player }) {
             <h1> Player Card </h1>
             <div className="info">
                 <h2> {player.name} </h2>
-                <p className="role"> {`${player.role} ${player.id}`} </p>
+                <p className="role"> {`Player ${player.id}`} </p>
             </div>
             <div className="stats">
                 <p className="coins"> 🪙: {player.coins}</p>

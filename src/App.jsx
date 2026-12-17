@@ -13,7 +13,8 @@ function App() {
     { id: 2, playing: true, role:"Player", name: 'Alice', symbol: '🐼', points: 0, coins: 10, hp: 100, row: 2, col: 2, inv:["sword", "shield"], turn: 0},
   ])
 
-  const currPlayer = players[1];
+  const myPlayer = players[0]; //The player logged in 
+  const currPlayer = players[1]; //The player in play
 
   return (
     <>
@@ -29,7 +30,7 @@ function App() {
     </header>
     <main>
       {page === 'board' && <Board rows={5} columns={5} players={players}/>} 
-      {page === 'card' && <Card player={currPlayer}/>} 
+      {page === 'card' && <Card player={myPlayer}/>} 
       {page === 'dice' && <Dice player={currPlayer} setPlayers={setPlayers}/>} 
       {page === 'wheel' && <Wheel/>} 
       {page === 'scoreboard' && <Scoreboard/>} 
