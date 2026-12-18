@@ -25,12 +25,16 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: #B3B3B3;
+    background-color: #DEC9B5;
     border: 2px #000000 solid;
     border-radius: 2rem;
     margin: 2rem;
     gap: 3.5rem;
     text-align: center;
+
+    h1{
+        border-bottom: 2px solid black;
+    }
 }
 
 h2{
@@ -128,4 +132,25 @@ h2{
     height: 60px;
     border-radius: 50%;
     background-color: #ffffff;
+}
+
+/* Scoreboard */
+.scoreboard {
+    width: calc(100% - 1rem);
+    margin: 0.5rem;
+    text-align: center;
+    border-collapse: collapse;
+
+    td, th{
+        border: 1px solid black;
+        padding: 1.5rem;
+    }
+
+    th {
+        background-color: #DEC9B5;
+    }
+
+    td{
+        background-color: #EDDBC9;
+    }
 }

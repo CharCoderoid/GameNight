@@ -9,8 +9,8 @@ import Dice from './components/dice'
 function App() {
   const [page, setPage] = useState('board')
   const [players, setPlayers] = useState([
-    { id: 1, playing: false, role:"Host", name: 'Kelly', symbol: '🐰', points: 0, coins: 10, hp: 100, row: 3, col: 2, inv:["stool", "chair", "mouse", "computer"], turn: 0},
-    { id: 2, playing: true, role:"Player", name: 'Alice', symbol: '🐼', points: 0, coins: 10, hp: 100, row: 2, col: 2, inv:["sword", "shield"], turn: 0},
+    { id: 1, playing: false, role:"Host", name: 'Kelly', symbol: '🐰', points: 60, coins: 10, hp: 100, row: 3, col: 2, inv:["stool", "chair", "mouse", "computer"], turn: 0},
+    { id: 2, playing: true, role:"Player", name: 'Alice', symbol: '🐼', points: 70, coins: 10, hp: 100, row: 2, col: 2, inv:["sword", "shield"], turn: 0},
   ])
 
   const myPlayer = players[0]; //The player logged in 
@@ -33,7 +33,7 @@ function App() {
       {page === 'card' && <Card player={myPlayer}/>} 
       {page === 'dice' && <Dice player={currPlayer} setPlayers={setPlayers}/>} 
       {page === 'wheel' && <Wheel players={players}/>} 
-      {page === 'scoreboard' && <Scoreboard/>} 
+      {page === 'scoreboard' && <Scoreboard players={players}/>} 
     </main>
     </>
   )
