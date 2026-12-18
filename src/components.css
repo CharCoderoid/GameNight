@@ -25,7 +25,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-color: #DEC9B5;
+    background-color: #e8c7a5;
     border: 2px #000000 solid;
     border-radius: 2rem;
     margin: 2rem;
@@ -147,10 +147,10 @@ h2{
     }
 
     th {
-        background-color: #DEC9B5;
+        background-color: #FFC478;
     }
 
     td{
-        background-color: #EDDBC9;
+        background-color: #e8c7a5;
     }
 }
