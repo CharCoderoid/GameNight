@@ -28,7 +28,7 @@ header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    background-color: white;
+    background-color: #fff8ee;
     border-radius: 2rem;
 }
 
