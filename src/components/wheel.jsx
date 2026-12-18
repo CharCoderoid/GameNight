@@ -107,7 +107,7 @@ function Wheel({players}) {
     },
     { id: 2, name: "players", items: playerNames},
   ];
-  const [selectedItem, setSelectedItem] = useState("");
+  const [selectedItem, setSelectedItem] = useState(itemList[0].id);
 
   const activeItem = itemList.find((i) => i.id == selectedItem)?.items;
 
@@ -123,7 +123,7 @@ function Wheel({players}) {
             <option key={i.id} value={i.id}> {i.name} </option>
         ))}
       </select>
-      {activeItem ? (<WheelShape items={activeItem}/>) : (<h2> Select an item category </h2>) }
+      {activeItem ? (<WheelShape items={activeItem}/>) : (<p> Select an item category </p>) }
     </div>
   );
 }
