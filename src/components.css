@@ -14,6 +14,7 @@
     vertical-align: top;
     background: lightgray;
     border: 1px solid black;
+    border-radius: 1.25rem;
     padding: 2rem;
     transform: none;
     margin: .5rem;
@@ -147,7 +148,7 @@ h2{
     }
 
     th {
-        background-color: #FFC478;
+        background-color: #eebf80;
     }
 
     td{
