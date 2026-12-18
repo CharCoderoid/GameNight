@@ -32,7 +32,7 @@ function App() {
       {page === 'board' && <Board rows={5} columns={5} players={players}/>} 
       {page === 'card' && <Card player={myPlayer}/>} 
       {page === 'dice' && <Dice player={currPlayer} setPlayers={setPlayers}/>} 
-      {page === 'wheel' && <Wheel/>} 
+      {page === 'wheel' && <Wheel players={players}/>} 
       {page === 'scoreboard' && <Scoreboard/>} 
     </main>
     </>

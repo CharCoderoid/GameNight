@@ -86,3 +86,46 @@ h2{
 .rollerBtn{
     padding: 0.75rem;
 }
+
+/* Wheel */
+.wheel-page {
+    min-height: calc(100vh - 10rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.wheel-container {
+    position: relative;
+    width: min(80vw, 400px);
+    overflow: clip;
+}
+
+.pointer {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 15px solid transparent;
+    border-bottom: 15px solid transparent;
+    border-right: 25px solid #222;
+    z-index: 10;
+}
+
+.wheel{
+    display: block;
+    width: min(80vw, 400px);
+}
+
+.spinBtn{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #ffffff;
+}
