@@ -25,7 +25,7 @@ h2{
 }
 
 
-header, nav button {
+header, header button {
     color: #522600;
 }
 header {
@@ -46,22 +46,30 @@ header {
     margin: 0.5rem 0;
 }
 
+.gameview {
+    grid-column: 1;
+    justify-self: start;
+    margin-left: 1.5rem;
+}
+
+
 nav {
     grid-column: 3;
     justify-self: end;
     margin-right: 1.5rem;
+    
+}
 
-    button{
-        display: inline-block;
-        margin-inline: 0.95rem;
-        background: none;
-        border: none;
-        text-decoration: none;
-        font-size: 0.9rem;
-    }
+.navBtn{
+    display: inline-block;
+    margin-inline: 0.95rem;
+    background: none;
+    border: none;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
 
-    button:hover {
-        color: #291301;
-        text-decoration: underline;
-    }
+.navBtn:hover {
+    color: #291301;
+    text-decoration: underline;
 }

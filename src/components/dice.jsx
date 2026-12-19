@@ -27,13 +27,13 @@ function RollDice(props) {
   return <Di draw={draw} />;
 }
 
-function Dice({ player, setPlayers, next }) {
+function Dice({ player, setPlayers, next, view }) {
   const [rollCount, setRollCount] = useState(0);
   const [isRolling, setIsRolling] = useState(false);
   const [hasRolled, setHasRolled] = useState(false);
 
   useEffect(() => {
-    if (!hasRolled) return;
+    if (!view || !hasRolled) return;
     const timer = setTimeout(next, 1200);
     return () => clearTimeout(timer);
   }, [hasRolled, next]);
