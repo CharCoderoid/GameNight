@@ -15,6 +15,7 @@
     padding: 0.5rem;
     background-color: #f4aa48;
     border: 1px solid black;
+    cursor: pointer;
 }
 
 
@@ -36,6 +37,7 @@
     border-radius: 1.25rem;
     transform: none;
     margin: .5rem;
+    cursor: pointer;
 }
 
 .validTile{
