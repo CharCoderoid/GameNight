@@ -31,6 +31,10 @@ function App() {
         }
   }
 
+  function handleEndTurn(){
+    setTurnIndex((prevIndex) =>(prevIndex + 1) % inPlay.length); 
+  }
+
   return (
     <>
     <header>
@@ -44,7 +48,7 @@ function App() {
       </nav>
     </header>
     <main>
-      {page === 'board' && <Board rows={5} columns={5} players={inPlay} current={currPlayer} move={handleMove}/>} 
+      {page === 'board' && <Board rows={5} columns={5} players={inPlay} current={currPlayer} move={handleMove} endTurn={handleEndTurn}/>} 
       {page === 'card' && <Card player={myPlayer}/>} 
       {page === 'dice' && <Dice player={currPlayer} setPlayers={setPlayers}/>} 
       {page === 'wheel' && <Wheel players={players}/>} 
