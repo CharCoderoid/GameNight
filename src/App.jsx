@@ -27,12 +27,13 @@ function App() {
         )); 
 
         if (currPlayer.moves - 1 === 0) {
-          setTurnIndex((prevIndex) =>(prevIndex + 1) % inPlay.length); 
+          handleEndTurn();
         }
   }
 
   function handleEndTurn(){
     setTurnIndex((prevIndex) =>(prevIndex + 1) % inPlay.length); 
+    setPage('dice');
   }
 
   return (
@@ -49,8 +50,8 @@ function App() {
     </header>
     <main>
       {page === 'board' && <Board rows={5} columns={5} players={inPlay} current={currPlayer} move={handleMove} endTurn={handleEndTurn}/>} 
+      {page === 'dice' && <Dice player={currPlayer} setPlayers={setPlayers} next={() => setPage('board')}/>} 
       {page === 'card' && <Card player={myPlayer}/>} 
-      {page === 'dice' && <Dice player={currPlayer} setPlayers={setPlayers}/>} 
       {page === 'wheel' && <Wheel players={players}/>} 
       {page === 'scoreboard' && <Scoreboard players={inPlay}/>} 
     </main>
