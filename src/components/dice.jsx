@@ -34,7 +34,7 @@ function Dice({player, setPlayers}) {
 
     function handleOnceRolled(rollVal) {
         setPlayers((prevPlayers) =>
-            prevPlayers.map((p) => p.id === player.id ? {...p, turn: rollVal} : p 
+            prevPlayers.map((p) => p.id === player.id ? {...p, moves: p.moves + rollVal} : p 
         )); 
     }
 

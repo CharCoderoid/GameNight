@@ -1,27 +1,40 @@
-import '../components.css'
+import "../components.css";
 
-function Tile({player}){
-    return <button className='tile'> {player ? player.symbol : ''}</button>;
+function Tile({ player, c, onClick, }) {
+  return <button className={`tile ${c}`} onClick={onClick}> {player ? player.symbol : ""}</button>;
 }
 
-function Board({rows=5, columns=5, players}) {
-    const grid = Array.from({ length: rows }, () => Array.from({ length: columns }));
-    return (
-        <>
-        <h1> Board </h1>
-        <div className="board">
-            {grid.map((row, rowIndex) => {
-                return(
-                <div className="row" key={rowIndex}>
-                    {row.map((_, colIndex) => {
-                        const playerHere = players.find( (p) => p.row === rowIndex && p.col === colIndex && p.playing); 
-                        return( <Tile key={`${rowIndex} - ${colIndex}`}  player={playerHere}/>);
-                    })}
-                </div>
-            )})}
-        </div>
-        </>
-    )
+function Board({ rows = 5, columns = 5, players, current, move}) {
+  const grid = Array.from({ length: rows }, () =>
+    Array.from({ length: columns }),
+  );
+
+
+  return (
+    <div className="board-page">
+      <h1> Board </h1>
+      <h2> {`In Play: ${current.name} | Moves Left: ${current.moves}`}</h2>
+      <div className="board">
+        {grid.map((row, rowIndex) => {
+          return (
+            <div className="row" key={rowIndex}>
+              {row.map((_, colIndex) => {
+                const playerHere = players.find(
+                  (p) => p.row === rowIndex && p.col === colIndex,
+                );
+                const compareRow = Math.abs(rowIndex - current.row);
+                const compareCol = Math.abs(colIndex - current.col); 
+                const validMove = compareRow + compareCol === 1 && current.moves > 0; 
+                return (
+                  <Tile key={`${rowIndex} - ${colIndex}`} player={playerHere} c={validMove ? 'validTile' : ''} onClick={()=> validMove && move(rowIndex, colIndex)}/>
+                );
+              })}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
-export default Board
+export default Board;

@@ -100,12 +100,12 @@ function Wheel({players}) {
         `${p.name}`) : ["Bob", "Alice", "Marley"]; 
     
   const itemList = [
+    { id: 1, name: "Players", items: playerNames},
     {
-      id: 1,
-      name: "location",
+      id: 2,
+      name: "Location",
       items: ["Castle", "School", "House", "Restaurant", "City", "Camp"],
     },
-    { id: 2, name: "players", items: playerNames},
   ];
   const [selectedItem, setSelectedItem] = useState(itemList[0].id);
 
