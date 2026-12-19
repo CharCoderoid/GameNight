@@ -1,5 +1,5 @@
 import { useState } from "react";
-function WheelShape({ items = [] }) {
+function WheelShape({ items = [], start, onceSpun }) {
   const colors = [
     "#ef4444",
     "#f59e0b",
@@ -15,10 +15,12 @@ function WheelShape({ items = [] }) {
   const fontSize = items.length <= 6 ? 14 : items.length <= 10 ? 12 : 10;
   const [rotation, setRotation] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
+  const [hasSpun, setHasSpun] = useState(false);
 
   const toggleSpin = () => {
-    if (isSpinning) return;
+    if (isSpinning || (start && hasSpun)) return;
     setIsSpinning(true);
+    setHasSpun(true); 
 
     const randomExtra = Math.floor(Math.random() * 360);
     const newRotation = rotation + 1800 + randomExtra;
@@ -26,6 +28,10 @@ function WheelShape({ items = [] }) {
 
     setTimeout(() => {
       setIsSpinning(false);
+      const pointAngle = (360 - (newRotation % 360) + 90) % 360;
+      const sliceAngle = 360 / items.length; 
+      const winningIndex = Math.floor(pointAngle/sliceAngle); 
+      if (start && onceSpun) onceSpun(items[winningIndex]);  
     }, 4000);
   };
 
@@ -94,7 +100,7 @@ function WheelShape({ items = [] }) {
   );
 }
 
-function Wheel({players}) {
+function Wheel({players, starting, finishedSpun}) {
 
     const playerNames = players.length > 0 ? players.map((p) => 
         `${p.name}`) : ["Bob", "Alice", "Marley"]; 
@@ -109,21 +115,25 @@ function Wheel({players}) {
   ];
   const [selectedItem, setSelectedItem] = useState(itemList[0].id);
 
-  const activeItem = itemList.find((i) => i.id == selectedItem)?.items;
+  const activeItem = starting ? itemList[0].items : itemList.find((i) => i.id == selectedItem)?.items;
 
   return (
     <div className="wheel-page">
       <h1>Wheel</h1>
+      <h2>{starting ? 'Spin to see who is going first' : ''} </h2>
       <select
         value={selectedItem}
-        onChange={(e) => setSelectedItem(e.target.value)}
+        onChange={(e) => setSelectedItem(e.target.value)} className="selection"
+        disabled={starting}
       >
+        <h2>{}</h2>
         <option value="" disabled> --- Select an item --- </option>
         {itemList.map((i) => (
             <option key={i.id} value={i.id}> {i.name} </option>
         ))}
       </select>
-      {activeItem ? (<WheelShape items={activeItem}/>) : (<p> Select an item category </p>) }
+      {activeItem ? (<WheelShape items={activeItem} start={starting} onceSpun={finishedSpun}/>) : (<p> Select an item category </p>) }
+  
     </div>
   );
 }

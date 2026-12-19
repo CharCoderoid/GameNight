@@ -8,6 +8,7 @@ import Dice from "./components/dice";
 
 function App() {
   const [page, setPage] = useState("board");
+  const [currPage, setCurrPage] = useState("wheel"); //Current game view page
   const [players, setPlayers] = useState([
     {
       id: 1,
@@ -23,6 +24,7 @@ function App() {
       inv: ["stool", "chair", "mouse", "computer"],
       moves: 0,
     },
+
     {
       id: 2,
       playing: true,
@@ -41,15 +43,26 @@ function App() {
 
   const [turnIndex, setTurnIndex] = useState(0);
   const [gameView, setGameView] = useState(false);
+  const [start, setStart] = useState(true);
 
   const myPlayer = players[0]; //The player logged in
 
   const inPlay = players.filter((p) => p.playing === true);
   const currPlayer = inPlay[turnIndex];
 
-  function manualNav(page){
-    setGameView(false); 
-    setPage(page); 
+  function manualNav(page) {
+    setGameView(false);
+    setPage(page);
+  }
+
+  function handleFirstSpin(winnerName){
+    const winnerIndex = inPlay.findIndex(p => p.name === winnerName); 
+    if (winnerIndex !== -1) setTurnIndex(winnerIndex); 
+    setTimeout(() => {
+      setStart(false); 
+      setCurrPage('dice'); 
+      if (gameView) setPage('dice'); 
+    })
   }
   function handleMove(row, column) {
     setPlayers((prevPlayers) =>
@@ -67,7 +80,10 @@ function App() {
 
   function handleEndTurn() {
     setTurnIndex((prevIndex) => (prevIndex + 1) % inPlay.length);
-    if (gameView) setPage("dice");
+    if (gameView){
+      setCurrPage("dice"); 
+      setPage("dice");
+    }
   }
 
   return (
@@ -76,26 +92,30 @@ function App() {
         <button
           onClick={() => {
             setGameView(gameView ? false : true);
-            setPage("dice");
+            setPage(currPage);
           }}
           className="gameview navBtn"
         >
-          {gameView ? 'Exit Game View' : 'Game View'}
+          {gameView ? "Exit Game View" : "Game View"}
         </button>
         <div className="title"> Game Night </div>
         <nav>
           <button onClick={() => manualNav("board")} className="navBtn">
             Board
           </button>
+
           <button onClick={() => manualNav("card")} className="navBtn">
             Player Card
           </button>
+
           <button onClick={() => manualNav("dice")} className="navBtn">
             Dice
           </button>
+
           <button onClick={() => manualNav("wheel")} className="navBtn">
             Wheel Spinner
           </button>
+
           <button onClick={() => manualNav("scoreboard")} className="navBtn">
             Scoreboard
           </button>
@@ -117,14 +137,17 @@ function App() {
           <Dice
             player={currPlayer}
             setPlayers={setPlayers}
-            next={() => setPage("board")}
+            next={() => {
+              setCurrPage("board");
+              setPage("board");
+            }}
             view={gameView}
           />
         )}
 
         {page === "card" && <Card player={myPlayer} />}
 
-        {page === "wheel" && <Wheel players={players} />}
+        {page === "wheel" && <Wheel starting={start} players={players} finishedSpun={handleFirstSpin}/>}
 
         {page === "scoreboard" && <Scoreboard players={inPlay} />}
       </main>
