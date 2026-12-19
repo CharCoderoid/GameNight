@@ -27,7 +27,7 @@ function RollDice(props) {
   return <Di draw={draw} />;
 }
 
-function Dice({ player, setPlayers, next, view }) {
+function Dice({ atStartSpun, player, setPlayers, next, view }) {
   const [rollCount, setRollCount] = useState(0);
   const [isRolling, setIsRolling] = useState(false);
   const [hasRolled, setHasRolled] = useState(false);
@@ -50,7 +50,7 @@ function Dice({ player, setPlayers, next, view }) {
   return (
     <div className="dice-page">
       <h1>Dice</h1>
-      <h2>{`${player.name}'s Roll`}</h2>
+      <h2>{atStartSpun ? `` : `${player.name}'s Roll`}</h2>
       <RollDice rollCount={rollCount} onceRolled={handleOnceRolled} />
       <button
         onClick={() => {
@@ -58,7 +58,7 @@ function Dice({ player, setPlayers, next, view }) {
           setIsRolling(true);
         }}
         className="actionBtn"
-        disabled={isRolling}
+        disabled={isRolling || atStartSpun}
       >
         Roll
       </button>

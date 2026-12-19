@@ -16,7 +16,7 @@ function App() {
       role: "Host",
       name: "Kelly",
       symbol: "🐶",
-      points: 60,
+      points: 0,
       coins: 10,
       hp: 100,
       row: 2,
@@ -31,7 +31,7 @@ function App() {
       role: "Player",
       name: "Alice",
       symbol: "🐼",
-      points: 70,
+      points: 0,
       coins: 10,
       hp: 100,
       row: 2,
@@ -41,14 +41,14 @@ function App() {
     },
   ]);
 
-  const [turnIndex, setTurnIndex] = useState(0);
+  const [turnIndex, setTurnIndex] = useState(-1);
   const [gameView, setGameView] = useState(false);
   const [start, setStart] = useState(true);
 
   const myPlayer = players[0]; //The player logged in
 
   const inPlay = players.filter((p) => p.playing === true);
-  const currPlayer = inPlay[turnIndex];
+  const currPlayer = turnIndex !== -1 ? inPlay[turnIndex] : -1;
 
   function manualNav(page) {
     setGameView(false);
@@ -127,6 +127,7 @@ function App() {
             rows={5}
             columns={5}
             players={inPlay}
+            atStartSpun={start}
             current={currPlayer}
             move={handleMove}
             endTurn={handleEndTurn}
@@ -135,6 +136,7 @@ function App() {
 
         {page === "dice" && (
           <Dice
+            atStartSpun={start}
             player={currPlayer}
             setPlayers={setPlayers}
             next={() => {

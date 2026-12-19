@@ -4,7 +4,7 @@ function Tile({ player, c, onClick, }) {
   return <button className={`tile ${c}`} onClick={onClick}> {player ? player.symbol : ""}</button>;
 }
 
-function Board({ rows = 5, columns = 5, players, current, move, endTurn}) {
+function Board({ rows = 5, columns = 5, players, atStartSpun, current, move, endTurn}) {
   const grid = Array.from({ length: rows }, () =>
     Array.from({ length: columns }),
   );
@@ -14,8 +14,8 @@ function Board({ rows = 5, columns = 5, players, current, move, endTurn}) {
     <div className="board-page">
       <div className="top">
       <h1> Board </h1>
-        <h2> {`In Play: ${current.name} | Moves Left: ${current.moves}`}</h2>
-        <button className="actionBtn" onClick={endTurn}> End Turn </button>
+        <h2> {atStartSpun ? `` : `In Play: ${current.name} | Moves Left: ${current.moves}`}</h2>
+        <button className={`actionBtn`} onClick={endTurn} disabled={atStartSpun}> End Turn </button>
       </div>
       <div className="board">
         {grid.map((row, rowIndex) => {
