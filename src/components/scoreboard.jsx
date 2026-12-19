@@ -1,8 +1,10 @@
+import { useState } from "react";
+import Card from './playercard'; 
 
 
-function Scoreboard({players}) {
-
-    players.sort((a,b) => b.points - a.points); 
+function Scoreboard({players, selectPlayer}) {
+    
+    const storedPlayers = [...players].sort((a,b) => b.points - a.points); 
     return (
         <>
         <h1>Scoreboard</h1>
@@ -16,8 +18,8 @@ function Scoreboard({players}) {
             </thead>
 
             <tbody>
-                {players.map((p, i) => (
-                    <tr key={p.id}>
+                {storedPlayers.map((p, i) => (
+                    <tr key={p.id} onClick={()=> selectPlayer(p)}>
                         <td>{i+1}</td>
                         <td>{`${p.symbol} - ${p.name}`}</td>
                         <td>{p.points}</td>

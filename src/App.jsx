@@ -39,6 +39,20 @@ function App() {
       inv: ["sword", "shield"],
       moves: 0,
     },
+    {
+      id: 3,
+      playing: true,
+      role: "Player",
+      name: "Bob",
+      symbol: "🐈",
+      points: 0,
+      coins: 10,
+      hp: 100,
+      row: 2,
+      col: 2,
+      inv: ["sword", "shield"],
+      moves: 0,
+    },
   ]);
 
   const [turnIndex, setTurnIndex] = useState(-1);
@@ -46,24 +60,27 @@ function App() {
   const [start, setStart] = useState(true);
 
   const myPlayer = players[0]; //The player logged in
+  const [selectedPlayer, setSelected] = useState(myPlayer);
 
   const inPlay = players.filter((p) => p.playing === true);
   const currPlayer = turnIndex !== -1 ? inPlay[turnIndex] : -1;
+  const inspectedPlayer = players.find((p) => p.id === selectedPlayer.id) || players;
 
   function manualNav(page) {
     setGameView(false);
     setPage(page);
   }
 
-  function handleFirstSpin(winnerName){
-    const winnerIndex = inPlay.findIndex(p => p.name === winnerName); 
-    if (winnerIndex !== -1) setTurnIndex(winnerIndex); 
+  function handleFirstSpin(winnerName) {
+    const winnerIndex = inPlay.findIndex((p) => p.name === winnerName);
+    if (winnerIndex !== -1) setTurnIndex(winnerIndex);
     setTimeout(() => {
-      setStart(false); 
-      setCurrPage('dice'); 
-      if (gameView) setPage('dice'); 
-    })
+      setStart(false);
+      setCurrPage("dice");
+      if (gameView) setPage("dice");
+    });
   }
+
   function handleMove(row, column) {
     setPlayers((prevPlayers) =>
       prevPlayers.map((p) =>
@@ -80,12 +97,16 @@ function App() {
 
   function handleEndTurn() {
     setTurnIndex((prevIndex) => (prevIndex + 1) % inPlay.length);
-    if (gameView){
-      setCurrPage("dice"); 
+    if (gameView) {
+      setCurrPage("dice");
       setPage("dice");
     }
   }
 
+  function handleSelectPlayer(player) {
+    setSelected(player);
+    setPage("card");
+  }
   return (
     <>
       <header>
@@ -104,7 +125,13 @@ function App() {
             Board
           </button>
 
-          <button onClick={() => manualNav("card")} className="navBtn">
+          <button
+            onClick={() => {
+              manualNav("card");
+              setSelected(myPlayer);
+            }}
+            className="navBtn"
+          >
             Player Card
           </button>
 
@@ -147,11 +174,19 @@ function App() {
           />
         )}
 
-        {page === "card" && <Card player={myPlayer} />}
+        {page === "card" && <Card player={inspectedPlayer} onBack={() => setPage('scoreboard')} isMe={inspectedPlayer.id === myPlayer.id}/>}
 
-        {page === "wheel" && <Wheel starting={start} players={players} finishedSpun={handleFirstSpin}/>}
+        {page === "wheel" && (
+          <Wheel
+            starting={start}
+            players={players}
+            finishedSpun={handleFirstSpin}
+          />
+        )}
 
-        {page === "scoreboard" && <Scoreboard players={inPlay} />}
+        {page === "scoreboard" && (
+          <Scoreboard players={inPlay} selectPlayer={handleSelectPlayer} />
+        )}
       </main>
     </>
   );
