@@ -128,6 +128,7 @@ function App() {
   return (
     <>
       <header>
+        <div className="left">
         <button
           onClick={() => {
             setGameView(gameView ? false : true);
@@ -137,6 +138,8 @@ function App() {
         >
           {gameView ? "Exit Game View" : "Game View"}
         </button>
+        <button className="navBtn">Host Control</button> {/* To add later */}
+        </div>
         <div className="title"> Game Night </div>
         <nav>
           <button onClick={() => manualNav("board")} className="navBtn">

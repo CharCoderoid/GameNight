@@ -46,10 +46,9 @@ header {
     margin: 0.5rem 0;
 }
 
-.gameview {
+.left {
     grid-column: 1;
     justify-self: start;
-    margin-left: 1.5rem;
 }
 
 
