@@ -5,7 +5,7 @@ import Card from "./components/playercard";
 import Scoreboard from "./components/scoreboard";
 import Wheel from "./components/wheel";
 import Dice from "./components/dice";
-
+import { tileItems, generateBoard } from "./tileData";
 function App() {
   const [page, setPage] = useState("board");
   const [currPage, setCurrPage] = useState("wheel"); //Current game view page
@@ -55,16 +55,19 @@ function App() {
     },
   ]);
 
+  const [boardGrid, setBoard] = useState(() => generateBoard(tileItems, 5, 5));
   const [turnIndex, setTurnIndex] = useState(-1);
   const [gameView, setGameView] = useState(false);
   const [start, setStart] = useState(true);
 
   const myPlayer = players[0]; //The player logged in
   const [selectedPlayer, setSelected] = useState(myPlayer);
+  const [popup, setPopup] = useState(null);
 
   const inPlay = players.filter((p) => p.playing === true);
   const currPlayer = turnIndex !== -1 ? inPlay[turnIndex] : -1;
-  const inspectedPlayer = players.find((p) => p.id === selectedPlayer.id) || players;
+  const inspectedPlayer =
+    players.find((p) => p.id === selectedPlayer.id) || players;
 
   function manualNav(page) {
     setGameView(false);
@@ -91,10 +94,25 @@ function App() {
     );
 
     if (currPlayer.moves - 1 === 0) {
-      handleEndTurn();
+      handleLand(row, column);
     }
   }
 
+  function handleLand(row, column) {
+    setBoard((prevBoard) =>
+      prevBoard.map((currRow, rIndex) =>
+        currRow.map((tile, cIndex) =>
+          rIndex === row && cIndex === column
+            ? { ...tile, revealed: true }
+            : tile,
+        ),
+      ),
+    );
+
+    const landTile = boardGrid[row][column];
+    if (landTile.type !== 'normal') setPopup(landTile);
+    else handleEndTurn();
+  }
   function handleEndTurn() {
     setTurnIndex((prevIndex) => (prevIndex + 1) % inPlay.length);
     if (gameView) {
@@ -153,11 +171,13 @@ function App() {
           <Board
             rows={5}
             columns={5}
+            tileGrid={boardGrid}
+            tileItems={tileItems}
             players={inPlay}
             atStartSpun={start}
             current={currPlayer}
             move={handleMove}
-            endTurn={handleEndTurn}
+            land={handleLand}
           />
         )}
 
@@ -174,7 +194,13 @@ function App() {
           />
         )}
 
-        {page === "card" && <Card player={inspectedPlayer} onBack={() => setPage('scoreboard')} isMe={inspectedPlayer.id === myPlayer.id}/>}
+        {page === "card" && (
+          <Card
+            player={inspectedPlayer}
+            onBack={() => setPage("scoreboard")}
+            isMe={inspectedPlayer.id === myPlayer.id}
+          />
+        )}
 
         {page === "wheel" && (
           <Wheel

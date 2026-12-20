@@ -1,35 +1,34 @@
 import "../components.css";
 
-function Tile({ player, c, onClick, }) {
-  return <button className={`tile ${c}`} onClick={onClick}> {player ? player.symbol : ""}</button>;
+
+function Tile({ player, tileItem, c, onClick, }) {
+  return <button className={`tile ${c} ${tileItem.revealed ? `tile-${tileItem.type}` : ``}`} onClick={onClick}> {player ? player.symbol : `${tileItem.revealed ? tileItem.type : ``}` }</button>;
 }
 
-function Board({ rows = 5, columns = 5, players, atStartSpun, current, move, endTurn}) {
-  const grid = Array.from({ length: rows }, () =>
-    Array.from({ length: columns }),
-  );
 
+function Board({ rows = 5, columns = 5, tileGrid, players, atStartSpun, current, move, land}) {
 
   return (
     <div className="board-page">
       <div className="top">
       <h1> Board </h1>
         <h2> {atStartSpun ? `` : `In Play: ${current.name} | Moves Left: ${current.moves}`}</h2>
-        <button className={`actionBtn`} onClick={endTurn} disabled={atStartSpun}> End Turn </button>
+        <button className={`actionBtn`} onClick={() => land(current.row, current.col)} disabled={atStartSpun}> Land </button>
       </div>
       <div className="board">
-        {grid.map((row, rowIndex) => {
+        {tileGrid.map((row, rowIndex) => {
           return (
             <div className="row" key={rowIndex}>
-              {row.map((_, colIndex) => {
+              {row.map((tileObj, colIndex) => {
                 const playerHere = players.find(
                   (p) => p.row === rowIndex && p.col === colIndex,
                 );
+
                 const compareRow = Math.abs(rowIndex - current.row);
                 const compareCol = Math.abs(colIndex - current.col); 
                 const validMove = compareRow + compareCol === 1 && current.moves > 0; 
                 return (
-                  <Tile key={`${rowIndex} - ${colIndex}`} player={playerHere} c={validMove ? 'validTile' : ''} onClick={()=> validMove && move(rowIndex, colIndex)}/>
+                  <Tile key={`${rowIndex} - ${colIndex}`}  player={playerHere} tileItem={tileObj} c={validMove ? 'validTile' : ''} onClick={()=> validMove && move(rowIndex, colIndex)}/>
                 );
               })}
             </div>
