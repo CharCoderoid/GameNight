@@ -41,7 +41,8 @@
 }
 
 .validTile{
-    background-color: green;
+    background-color: rgb(59, 59, 59);
+    opacity: 50%;
 }
 
 /* Player Card */ 
