@@ -2,7 +2,9 @@ import "../components.css";
 
 
 function Tile({ player, tileItem, c, onClick, }) {
-  return <button className={`tile ${c} ${tileItem.revealed ? `tile-${tileItem.type}` : ``}`} onClick={onClick}> {player ? player.symbol : `${tileItem.revealed ? tileItem.type : ``}` }</button>;
+  return <button className={`tile ${c} ${tileItem.revealed ? `tile-${tileItem.type}` : ``}`} onClick={onClick} style={{
+    backgroundColor: tileItem.revealed ? tileItem.color : ''
+  }}> {player ? player.symbol : `${tileItem.revealed ? tileItem.type : ``}` }</button>;
 }
 
 
