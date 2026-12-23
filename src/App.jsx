@@ -115,7 +115,14 @@ function App() {
     else handleEndTurn();
   }
 
-  function handleClosePopup(){
+  function handleClosePopup(result){
+    setPlayers((prevPlayers) =>
+      prevPlayers.map((p) =>
+        p.id === currPlayer.id
+          ? { ...p, [result.stat]: (p[result.stat] || 0) + result.effects }
+          : p,
+      ),
+    );
     setPopup(null);
     handleEndTurn(); 
   }
@@ -223,7 +230,7 @@ function App() {
         {page === "scoreboard" && (
           <Scoreboard players={inPlay} selectPlayer={handleSelectPlayer} />
         )}
-        {popup && <PopupPage tile={popup} onClose={handleClosePopup} />}
+        {popup && <PopupPage tile={popup} player={currPlayer} onClose={handleClosePopup} />}
       </main>
     </>
   );

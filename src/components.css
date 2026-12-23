@@ -232,14 +232,12 @@
         grid-column: 2;
     }
 
-    .closeBtn {
-        background: none;
-        border-radius: 50%;
-        border: 1px black solid;
-        cursor: pointer;
-        padding: 0.5rem;
-        grid-column: 3;
-        width: 2em;
-        justify-self: end;
-    }
+}
+.tileBtn {
+    background: none;
+    border: 1px black solid;
+    cursor: pointer;
+    padding: 0.5rem;
+    margin: 0.5rem;
+    grid-column: 3;
 }

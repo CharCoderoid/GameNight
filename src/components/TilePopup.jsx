@@ -1,6 +1,29 @@
 import { useState } from "react";
-
-function PopupPage({ tile, onClose }) {
+import { items } from "../tileData";
+function DynamicPopup({ tileType, onClose }) {
+  const [reward] = useState(() => rollReward())
+  function rollReward(){
+    if (tileType === 'chest'){
+      const chestItems = Object.entries(items).filter(([key, item]) => item.chest).map(([key,item]) => ({ id: key, ...item })); 
+      const chestIndex = Math.floor(Math.random() * chestItems.length);
+      const chestChose = chestItems[chestIndex]; 
+      return {label: `You found ${chestChose.name}! (+ ${chestChose.effects} ${chestChose.stat})`, stat: chestChose.stat, effects: chestChose.effects}; 
+    }
+    
+  }
+  return (
+    <>
+      {tileType === 'chest' && (
+        <>
+          <p> {reward.label} </p>
+          <button onClick={()=>onClose(reward)} className="tileBtn"> Claim </button>
+        </>
+      )}
+    </>
+  )
+}
+function PopupPage({ tile, player, onClose }) {
+  const [step, setStep] = useState(1);
   return (
     <div className="popup-container">
       <div
@@ -10,12 +33,22 @@ function PopupPage({ tile, onClose }) {
         }}
       >
         <div className="popup-header">
-          <button onClick={onClose} className="closeBtn">
-            x
-          </button>
-          <h2>{tile.title}</h2>
+          <h2>
+            {step === 1 ? `${player.name} landed on ${tile.title}` : tile.title}
+          </h2>
         </div>
-        <p>{tile.description}</p>
+        {step === 1 && (
+          <button className="tileBtn" onClick={() => setStep(2)}>
+            {" "}
+            Proceed{" "}
+          </button>
+        )}
+        {step === 2 && (
+          <>
+            <p> {tile.description} </p>
+            <DynamicPopup tileType={tile.type} onClose={onClose} />
+          </>
+        )}
       </div>
     </div>
   );

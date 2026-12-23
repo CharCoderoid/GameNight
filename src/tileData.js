@@ -30,3 +30,10 @@ export const tileItems = {
     const tileGrid = Array.from( { length: rows }, (_, r) => expand.slice(r*col, r*col + col)); 
     return tileGrid; 
   }
+
+  export const items = {
+    'pouch' : {name: 'Coin Pouch', stat: 'coins', effects: 10, chest: true, shop: false, description: 'You found an unclaimed pouch'},
+    'trophy' : {name: 'Participation Trophy', stat: 'points', effects: 10, chest: true, shop: false,  description: 'Thank you for simply being here'},
+    'juice' : {name: 'Apple Juice', stat: 'xp', effects: 10, chest: true, shop: true,  cost: 10, description: 'A yummy drink of apple juice keeps the XP up'},
+    'boots' : {name: 'Boots', stat: 'moves', effects: 3, chest: true, shop: true,  cost: 15, description: 'Wow fancy boots! I wonder what they do'},
+  }
