@@ -4,7 +4,7 @@ import "../components.css";
 function Tile({ player, tileItem, c, onClick, }) {
   return <button className={`tile ${c} ${tileItem.revealed ? `tile-${tileItem.type}` : ``}`} onClick={onClick} style={{
     backgroundColor: tileItem.revealed ? tileItem.color : ''
-  }}> {player ? player.symbol : `${tileItem.revealed ? tileItem.type : ``}` }</button>;
+  }}> {player?.length > 0 ? player.map((p) => <span key={p.id}>{p.symbol}</span>) : `${tileItem.revealed ? tileItem.type : ``}` }</button>;
 }
 
 
@@ -22,15 +22,17 @@ function Board({ rows = 5, columns = 5, tileGrid, players, atStartSpun, current,
           return (
             <div className="row" key={rowIndex}>
               {row.map((tileObj, colIndex) => {
-                const playerHere = players.find(
+                const playerHere = players.filter(
                   (p) => p.row === rowIndex && p.col === colIndex,
                 );
 
-                const compareRow = Math.abs(rowIndex - current.row);
-                const compareCol = Math.abs(colIndex - current.col); 
-                const validMove = compareRow + compareCol === 1 && current.moves > 0 && !popupOpen; 
+                const sortedPlayer = [...playerHere].sort((a,b) => (a.id === current?.id ? -1 : b.id === current?.id ? 1 : 0))
+
+                const compareRow = Math.abs(rowIndex - current?.row);
+                const compareCol = Math.abs(colIndex - current?.col); 
+                const validMove = !atStartSpun && compareRow + compareCol === 1 && current?.moves > 0 && !popupOpen; 
                 return (
-                  <Tile key={`${rowIndex} - ${colIndex}`}  player={playerHere} tileItem={tileObj} c={validMove ? 'validTile' : ''} onClick={()=> validMove && move(rowIndex, colIndex)}/>
+                  <Tile key={`${rowIndex} - ${colIndex}`}  player={sortedPlayer} tileItem={tileObj} c={validMove ? 'validTile' : ''} onClick={()=> validMove && move(rowIndex, colIndex)}/>
                 );
               })}
             </div>
