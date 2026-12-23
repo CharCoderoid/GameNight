@@ -6,14 +6,14 @@ function Tile({ player, tileItem, c, onClick, }) {
 }
 
 
-function Board({ rows = 5, columns = 5, tileGrid, players, atStartSpun, current, move, land}) {
+function Board({ rows = 5, columns = 5, tileGrid, players, atStartSpun, current, move, land, popupOpen}) {
 
   return (
     <div className="board-page">
       <div className="top">
       <h1> Board </h1>
         <h2> {atStartSpun ? `` : `In Play: ${current.name} | Moves Left: ${current.moves}`}</h2>
-        <button className={`actionBtn`} onClick={() => land(current.row, current.col)} disabled={atStartSpun}> Land </button>
+        <button className={`actionBtn`} onClick={() => land(current.row, current.col)} disabled={atStartSpun || popupOpen}> Land </button>
       </div>
       <div className="board">
         {tileGrid.map((row, rowIndex) => {
@@ -26,7 +26,7 @@ function Board({ rows = 5, columns = 5, tileGrid, players, atStartSpun, current,
 
                 const compareRow = Math.abs(rowIndex - current.row);
                 const compareCol = Math.abs(colIndex - current.col); 
-                const validMove = compareRow + compareCol === 1 && current.moves > 0; 
+                const validMove = compareRow + compareCol === 1 && current.moves > 0 && !popupOpen; 
                 return (
                   <Tile key={`${rowIndex} - ${colIndex}`}  player={playerHere} tileItem={tileObj} c={validMove ? 'validTile' : ''} onClick={()=> validMove && move(rowIndex, colIndex)}/>
                 );

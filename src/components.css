@@ -201,3 +201,39 @@
     }
 }
 
+/* Popup */
+.popup-container {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.popup-window {
+  background-color: #f1b57d;
+  color: #000000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  padding: 2rem;
+  border-radius: 2rem;
+  text-align: center;
+  min-width: 400px;
+  max-width: 90%;
+}
+
+.popup-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+
+    h2 {
+        grid-column: 2;
+    }
+
+    .actionBtn {
+        grid-column: 3;
+        width: 2em;
+        justify-self: end;
+    }
+}

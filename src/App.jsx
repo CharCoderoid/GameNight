@@ -5,6 +5,7 @@ import Card from "./components/playercard";
 import Scoreboard from "./components/scoreboard";
 import Wheel from "./components/wheel";
 import Dice from "./components/dice";
+import PopupPage from "./components/TilePopup";
 import { tileItems, generateBoard } from "./tileData";
 function App() {
   const [page, setPage] = useState("board");
@@ -113,6 +114,11 @@ function App() {
     if (landTile.type !== 'normal') setPopup(landTile);
     else handleEndTurn();
   }
+
+  function handleClosePopup(){
+    setPopup(null);
+    handleEndTurn(); 
+  }
   function handleEndTurn() {
     setTurnIndex((prevIndex) => (prevIndex + 1) % inPlay.length);
     if (gameView) {
@@ -138,7 +144,7 @@ function App() {
         >
           {gameView ? "Exit Game View" : "Game View"}
         </button>
-        <button className="navBtn">Host Control</button> {/* To add later */}
+          <button className="navBtn"> Host Control </button> {/* To add later */}
         </div>
         <div className="title"> Game Night </div>
         <nav>
@@ -181,6 +187,7 @@ function App() {
             current={currPlayer}
             move={handleMove}
             land={handleLand}
+            popupOpen={Boolean(popup)}
           />
         )}
 
@@ -216,6 +223,7 @@ function App() {
         {page === "scoreboard" && (
           <Scoreboard players={inPlay} selectPlayer={handleSelectPlayer} />
         )}
+        {popup && <PopupPage tile={popup} onClose={handleClosePopup} />}
       </main>
     </>
   );
