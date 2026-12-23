@@ -1,14 +1,14 @@
 import "../components.css";
 
 
-function Tile({ player, tileItem, c, onClick, }) {
+function Tile({ player, tileItem, c, onClick, host }) {
   return <button className={`tile ${c} ${tileItem.revealed ? `tile-${tileItem.type}` : ``}`} onClick={onClick} style={{
-    backgroundColor: tileItem.revealed ? tileItem.color : ''
+    backgroundColor: (tileItem.revealed || host) ? tileItem.color : ''
   }}> {player?.length > 0 ? player.map((p) => <span key={p.id}>{p.symbol}</span>) : `${tileItem.revealed ? tileItem.type : ``}` }</button>;
 }
 
 
-function Board({ rows = 5, columns = 5, tileGrid, players, atStartSpun, current, move, land, popupOpen}) {
+function Board({ tileGrid, players, atStartSpun, current, move, land, popupOpen, host}) {
 
   return (
     <div className="board-page">
@@ -32,7 +32,7 @@ function Board({ rows = 5, columns = 5, tileGrid, players, atStartSpun, current,
                 const compareCol = Math.abs(colIndex - current?.col); 
                 const validMove = !atStartSpun && compareRow + compareCol === 1 && current?.moves > 0 && !popupOpen; 
                 return (
-                  <Tile key={`${rowIndex} - ${colIndex}`}  player={sortedPlayer} tileItem={tileObj} c={validMove ? 'validTile' : ''} onClick={()=> validMove && move(rowIndex, colIndex)}/>
+                  <Tile key={`${rowIndex} - ${colIndex}`}  player={sortedPlayer} tileItem={tileObj} c={validMove ? 'validTile' : ''} onClick={()=> validMove && move(rowIndex, colIndex)} host={host}/>
                 );
               })}
             </div>

@@ -59,6 +59,7 @@ function App() {
   const [boardGrid, setBoard] = useState(() => generateBoard(tileItems, 5, 5));
   const [turnIndex, setTurnIndex] = useState(-1);
   const [gameView, setGameView] = useState(false);
+  const [hostView, setHostView] = useState(false);
   const [start, setStart] = useState(true);
 
   const myPlayer = players[0]; //The player logged in
@@ -144,14 +145,16 @@ function App() {
         <div className="left">
         <button
           onClick={() => {
-            setGameView(gameView ? false : true);
+            setGameView((prev) => !prev);
             setPage(currPage);
           }}
           className="gameview navBtn"
         >
           {gameView ? "Exit Game View" : "Game View"}
         </button>
-          <button className="navBtn"> Host Control </button> {/* To add later */}
+          <button onClick={() => {
+            setHostView((prev) => !prev);
+          }} className="navBtn"> {hostView ? "Exit Host View" : "Host View"} </button> 
         </div>
         <div className="title"> Game Night </div>
         <nav>
@@ -195,6 +198,7 @@ function App() {
             move={handleMove}
             land={handleLand}
             popupOpen={Boolean(popup)}
+            host={hostView}
           />
         )}
 
