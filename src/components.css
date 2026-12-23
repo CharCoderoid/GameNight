@@ -231,7 +231,11 @@
         grid-column: 2;
     }
 
-    .actionBtn {
+    .closeBtn {
+        background: none;
+        border-radius: 50%;
+        border: 1px black solid;
+        cursor: pointer;
         grid-column: 3;
         width: 2em;
         justify-self: end;

@@ -1,11 +1,11 @@
 
 export const tileItems = {
-    'shop' : {title: 'Shop Tile', description: 'Buy items using coins', amount: 1},
-    'normal' : {title: 'Normal Tile', description: 'Nothing', amount: 4},
-    'chest' : {title: 'Treasure Chest', description: 'Receives coins or a GOOD item (Only unlocked once)', amount: 4},
-    'mystery' : {title: 'Mystery Block', description: 'Test your luck and either get a good item, curse, event, battle', amount: 4},
-    'game' : {title: 'Game Jam', description: 'Play a minigame/party game and win points', amount: 8},
-    'puzzle' : {title: 'Battle Tile', description: 'Battle a creature to the best of your ability', amount: 4}
+    'shop' : {title: 'Shop Tile', description: 'Buy items using coins', amount: 1, color: '#FFF9EE'},
+    'normal' : {title: 'Normal Tile', description: 'Nothing', amount: 4, color: '#B3B3B3'},
+    'chest' : {title: 'Treasure Chest', description: 'Receives coins or a GOOD item (Only unlocked once)', amount: 4, color: '#FFF2CD'},
+    'mystery' : {title: 'Mystery Block', description: 'Test your luck and either get a good item, curse, event, battle', amount: 4, color: '#D9D1E9'},
+    'game' : {title: 'Game Jam', description: 'Play a minigame/party game and win points', amount: 8, color: '#D9EAD3'},
+    'battle' : {title: 'Battle Tile', description: 'Battle a creature to the best of your ability', amount: 4, color: '#E7A397'}
   }
 
   export function generateBoard(tiles=tileItems, rows, col){
