@@ -86,6 +86,13 @@ function App() {
     });
   }
 
+  function handleUseItem(item){
+    setPlayers((prev) =>
+      prev.map((p) => 
+        p.id === myPlayer.id 
+          ? {...p, [item.stat]: (p[item.stat] || 0) + item.effects, inv: p.inv.filter((invItem) => invItem.instanceId !== item.instanceId) } : p))
+  }
+
   function handleMove(row, column) {
     setPlayers((prevPlayers) =>
       prevPlayers.map((p) =>
@@ -236,6 +243,7 @@ function App() {
         {page === "card" && (
           <Card
             player={inspectedPlayer}
+            onUse={handleUseItem}
             onBack={() => setPage("scoreboard")}
             isMe={inspectedPlayer.id === myPlayer.id}
           />
