@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { items } from "../tileData";
-function DynamicPopup({ tileType, onClose }) {
+function DynamicPopup({ tileType, onClose, player, handleBuy}) {
+  const [selectedItem, setSelectedItem] = useState(null); 
+  const shopItems = Object.entries(items).filter(([key, item]) => item.shop).map(([key,item]) => ({id: key, ...item })); 
+  const canAfford = player.coins >= selectedItem?.cost;
   const [reward] = useState(() => rollReward())
   function rollReward(){
     if (tileType === 'chest'){
@@ -8,9 +11,9 @@ function DynamicPopup({ tileType, onClose }) {
       const chestIndex = Math.floor(Math.random() * chestItems.length);
       const chestChose = chestItems[chestIndex]; 
       return {label: `You found ${chestChose.name}! (+ ${chestChose.effects} ${chestChose.stat})`, stat: chestChose.stat, effects: chestChose.effects}; 
-    }
-    
+    } 
   }
+
   return (
     <>
       {tileType === 'chest' && (
@@ -19,10 +22,46 @@ function DynamicPopup({ tileType, onClose }) {
           <button onClick={()=>onClose(reward)} className="tileBtn"> Claim </button>
         </>
       )}
+      {tileType === 'shop' && (
+        <>
+        <p>{`Your balance: $${player.coins}`}</p>
+         {!selectedItem ? (
+          <>
+           <div className="shopGrid" style={{
+            gridTemplateColumns: `repeat(${Math.ceil(shopItems.length / 2)}, 1fr)`
+          }}>
+            {shopItems.map((item) => {
+               return (
+                <div key={item.id} className="itemDisplay" onClick={()=> setSelectedItem(item)}>
+                  <p>{item.name}</p>
+                  <p>{`$${item.cost}`}</p>
+                </div>
+               )
+            })}
+          </div>
+            <button onClick={onClose} className="tileBtn">Exit</button>
+        </>
+         ) : (
+          <div className="itemView">
+            <div className="itemText">
+              <h3>{selectedItem.name}</h3>
+              <p>{selectedItem.description}</p>
+              <p>{`+${selectedItem.effects} ${selectedItem.stat}`}</p>
+              <p>{`Cost: $${selectedItem.cost}`}</p>
+            </div>
+            <div className="itemBtn">
+              <button className="tileBtn" onClick={()=> {handleBuy(selectedItem, "use"); setSelectedItem(null)}} disabled={!canAfford}>Buy and Use Now </button>
+              <button className="tileBtn" onClick={()=> setSelectedItem(null)}>Back to shop</button>
+              <button className="tileBtn" onClick={()=> {handleBuy(selectedItem, "save"); setSelectedItem(null); }} disabled={!canAfford}>Buy and Add to Inventory</button>
+            </div>
+          </div>
+         )}
+        </>
+      )}
     </>
   )
 }
-function PopupPage({ tile, player, onClose }) {
+function PopupPage({ tile, player, onClose, handleBuy }) {
   const [step, setStep] = useState(1);
   return (
     <div className="popup-container">
@@ -38,15 +77,17 @@ function PopupPage({ tile, player, onClose }) {
           </h2>
         </div>
         {step === 1 && (
-          <button className="tileBtn" onClick={() => setStep(2)}>
-            {" "}
-            Proceed{" "}
-          </button>
+          <>
+            <h3> {tile.description} </h3>
+            <button className="tileBtn" onClick={() => setStep(2)}>
+              {" "}
+              Proceed{" "}
+            </button>
+          </>
         )}
         {step === 2 && (
           <>
-            <p> {tile.description} </p>
-            <DynamicPopup tileType={tile.type} onClose={onClose} />
+            <DynamicPopup tileType={tile.type} player={player} onClose={onClose}handleBuy={handleBuy}/>
           </>
         )}
       </div>

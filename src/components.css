@@ -240,3 +240,27 @@
     margin: 0.5rem;
     grid-column: 3;
 }
+
+/* Shop Popup */
+.shopGrid {
+    display: grid;
+    gap: 2rem;
+    margin: 1.5rem;
+}
+
+.itemDisplay {
+    background-color: #000000;
+    color: white;
+    padding: 2rem;
+    cursor: pointer;
+}
+
+.itemView {
+    margin: 0.5rem;
+}
+
+.itemText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}

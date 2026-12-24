@@ -34,6 +34,11 @@ export const tileItems = {
   export const items = {
     'pouch' : {name: 'Coin Pouch', stat: 'coins', effects: 10, chest: true, shop: false, description: 'You found an unclaimed pouch'},
     'trophy' : {name: 'Participation Trophy', stat: 'points', effects: 10, chest: true, shop: false,  description: 'Thank you for simply being here'},
-    'juice' : {name: 'Apple Juice', stat: 'xp', effects: 10, chest: true, shop: true,  cost: 10, description: 'A yummy drink of apple juice keeps the XP up'},
-    'boots' : {name: 'Boots', stat: 'moves', effects: 3, chest: true, shop: true,  cost: 15, description: 'Wow fancy boots! I wonder what they do'},
+    'muffin' : {name: 'Muffin', stat: 'hp', effects: 5, chest: true, shop: true,  cost: 5, description: 'The muffin man has paid a visit! Come get your muffins'},
+    'boots' : {name: 'Boots', stat: 'moves', effects: 3, chest: true, shop: true,  cost: 15, description: 'Wow fancy boots! They bring out the moves'},
+    'juice' : {name: 'Apple Juice', stat: 'hp', effects: 10, chest: false, shop: true,  cost: 10, description: 'A yummy drink of apple juice keeps the hp up'},
+    'star' : {name: 'Star Shine', stat: 'points', effects: 50, chest: false, shop: true, cost: 500, description: 'A magical star flies to you and loves your company'},
+    'car' : {name: 'Car', stat: 'moves', effects: 10, chest: false, shop: true, cost: 50, description: 'Vroom vroom! The car allows you to move more around the board'},
+    'sword' : {name: 'Sword', stat: 'hp', effects: 15, chest: false, shop: true, cost: 15, description: 'Directly attack a player to make them lose hp'},
+    'shield' : {name: 'Shield', stat: 'hp', effects: 0, chest: false, shop: true, cost: 5, description: 'Block an attack to keep your hp safe! Better safe than sorry'},
   }

@@ -22,7 +22,7 @@ function App() {
       hp: 100,
       row: 2,
       col: 2,
-      inv: ["stool", "chair", "mouse", "computer"],
+      inv: [],
       moves: 0,
     },
 
@@ -37,7 +37,7 @@ function App() {
       hp: 100,
       row: 2,
       col: 2,
-      inv: ["sword", "shield"],
+      inv: [],
       moves: 0,
     },
     {
@@ -51,7 +51,7 @@ function App() {
       hp: 100,
       row: 2,
       col: 2,
-      inv: ["sword", "shield"],
+      inv: [],
       moves: 0,
     },
   ]);
@@ -65,7 +65,7 @@ function App() {
   const myPlayer = players[0]; //The player logged in
   const [selectedPlayer, setSelected] = useState(myPlayer);
   const [popup, setPopup] = useState(null);
-
+  
   const inPlay = players.filter((p) => p.playing === true);
   const currPlayer = turnIndex !== -1 ? inPlay[turnIndex] : -1;
   const inspectedPlayer =
@@ -115,6 +115,24 @@ function App() {
     if (landTile.type !== 'normal') setPopup(landTile);
     else handleEndTurn();
   }
+
+      function handleBuy(item, state){
+        setPlayers((prev) => 
+          prev.map((p) => {
+            if (p.id !== currPlayer.id || p.coins < item.cost) return p; 
+            const update = {...p, coins: p.coins - item.cost}
+      
+            if (state === "save") update.inv = [
+          ...(p.inv || []),
+          { ...item, instanceId: crypto.randomUUID() },
+        ];
+            else if (state === "use") update[item.stat] = (p[item.stat] || 0) + item.effects
+
+            return update; 
+          })
+        )
+        
+      }
 
   function handleClosePopup(result){
     setPlayers((prevPlayers) =>
@@ -234,7 +252,7 @@ function App() {
         {page === "scoreboard" && (
           <Scoreboard players={inPlay} selectPlayer={handleSelectPlayer} />
         )}
-        {popup && <PopupPage tile={popup} player={currPlayer} onClose={handleClosePopup} />}
+        {popup && <PopupPage tile={popup} player={currPlayer} onClose={handleClosePopup} handleBuy={handleBuy}/>}
       </main>
     </>
   );
