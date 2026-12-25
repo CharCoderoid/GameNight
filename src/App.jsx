@@ -1,5 +1,7 @@
 import { useState } from "react";
 import "./App.css";
+import "./components.css";
+import "./puzzles.css"
 import Board from "./components/board";
 import Card from "./components/playercard";
 import Scoreboard from "./components/scoreboard";

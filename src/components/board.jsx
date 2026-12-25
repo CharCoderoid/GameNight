@@ -1,6 +1,3 @@
-import "../components.css";
-
-
 function Tile({ player, tileItem, c, onClick, host }) {
   return <button className={`tile ${c} ${tileItem.revealed ? `tile-${tileItem.type}` : ``}`} onClick={onClick} style={{
     backgroundColor: (tileItem.revealed || host) ? tileItem.color : ''

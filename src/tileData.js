@@ -5,7 +5,8 @@ export const tileItems = {
     'chest' : {title: 'Treasure Chest', description: 'Receives coins or a GOOD item (Only unlocked once)', amount: 4, color: '#FFF2CD'},
     'mystery' : {title: 'Mystery Block', description: 'Test your luck and either get a good item, curse, event, battle', amount: 4, color: '#D9D1E9'},
     'game' : {title: 'Game Jam', description: 'Play a minigame/party game and win points', amount: 8, color: '#D9EAD3'},
-    'battle' : {title: 'Battle Tile', description: 'Battle a creature to the best of your ability', amount: 4, color: '#E7A397'}
+    'battle' : {title: 'Battle Tile', description: 'Battle a creature to the best of your ability', amount: 2, color: '#E7A397'},
+    'puzzle' : {title: 'Puzzle Tile', description: 'Complete a puzzle  or sacrifice hp to move on! Get your thinking cap on!', amount: 2, color: '#A3B7CD'}
   }
 
   export function generateBoard(tiles=tileItems, rows, col){
@@ -41,4 +42,10 @@ export const tileItems = {
     'car' : {name: 'Car', stat: 'moves', effects: 10, chest: false, shop: true, cost: 50, description: 'Vroom vroom! The car allows you to move more around the board'},
     'sword' : {name: 'Sword', stat: 'hp', effects: 15, chest: false, shop: true, cost: 15, description: 'Directly attack a player to make them lose hp'},
     'shield' : {name: 'Shield', stat: 'hp', effects: 0, chest: false, shop: true, cost: 5, description: 'Block an attack to keep your hp safe! Better safe than sorry'},
+  }
+
+  export const puzzles = {
+    'buttons' : {name: 'Press The Button', description: 'Three buttons, one answer. Press the correct button based on the notes given or face the consequence'},
+    'basket' : {name: 'The Special Basket', description: 'This is no ordinary basket because only certain things can go in it. Guess what the rule for the basket is to win'},
+
   }

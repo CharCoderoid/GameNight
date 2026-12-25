@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { items } from "../tileData";
+import { items, puzzles } from "../tileData";
+import ButtonsPzl from "./puzzles/buttons"
 function DynamicPopup({ tileType, onClose, player, handleBuy}) {
   const [selectedItem, setSelectedItem] = useState(null); 
   const shopItems = Object.entries(items).filter(([key, item]) => item.shop).map(([key,item]) => ({id: key, ...item })); 
@@ -11,27 +12,21 @@ function DynamicPopup({ tileType, onClose, player, handleBuy}) {
       const chestIndex = Math.floor(Math.random() * chestItems.length);
       const chestChose = chestItems[chestIndex]; 
       return {label: `You found ${chestChose.name}! (+ ${chestChose.effects} ${chestChose.stat})`, stat: chestChose.stat, effects: chestChose.effects}; 
-    } 
+    }
   }
 
   return (
     <>
-      {tileType === 'chest' && (
-        <>
-          <p> {reward.label} </p>
-          <button onClick={()=>onClose(reward)} className="tileBtn"> Claim </button>
-        </>
-      )}
       {tileType === 'shop' && (
         <>
         <p>{`Your balance: $${player.coins}`}</p>
          {!selectedItem ? (
           <>
            <div className="shopGrid" style={{
-            gridTemplateColumns: `repeat(${Math.ceil(shopItems.length / 2)}, 1fr)`
-          }}>
+             gridTemplateColumns: `repeat(${Math.ceil(shopItems.length / 2)}, 1fr)`
+            }}>
             {shopItems.map((item) => {
-               return (
+              return (
                 <div key={item.id} className="itemDisplay" onClick={()=> setSelectedItem(item)}>
                   <p>{item.name}</p>
                   <p>{`$${item.cost}`}</p>
@@ -42,7 +37,7 @@ function DynamicPopup({ tileType, onClose, player, handleBuy}) {
             <button onClick={onClose} className="tileBtn">Exit</button>
         </>
          ) : (
-          <div className="itemView">
+           <div className="itemView">
             <div className="itemText">
               <h3>{selectedItem.name}</h3>
               <p>{selectedItem.description}</p>
@@ -57,6 +52,17 @@ function DynamicPopup({ tileType, onClose, player, handleBuy}) {
           </div>
          )}
         </>
+      )}
+
+      {tileType === 'chest' && (
+        <>
+          <p> {reward.label} </p>
+          <button onClick={()=>onClose(reward)} className="tileBtn"> Claim </button>
+        </>
+      )}
+
+      {tileType === 'puzzle' && (
+        <ButtonsPzl onClose={onClose}/>
       )}
     </>
   )
