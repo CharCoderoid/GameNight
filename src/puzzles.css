@@ -1,5 +1,5 @@
 .screen {
-    max-width: 50ch;
+    max-width: 80ch;
     margin: 0.5rem;
     h2{
         font-size: 2rem;
@@ -12,6 +12,10 @@
     flex-direction: column;
     margin: 1.5rem;
     gap: 1.5rem;
+}
+
+ol {
+    list-style-position: inside;
 }
 .warning {
     font-style: italic;
