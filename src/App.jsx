@@ -169,7 +169,7 @@ function App() {
   }
 
   function handleHostView(tile){
-    if (tile === 'normal') return;
+    if (tile.type === 'normal') return;
     setPreview(false); 
     setPopup(tile);
   }
