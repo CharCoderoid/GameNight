@@ -5,8 +5,8 @@ function DynamicPopup({ tileType, onClose, player, handleBuy}) {
   const [selectedItem, setSelectedItem] = useState(null); 
   const shopItems = Object.entries(items).filter(([key, item]) => item.shop).map(([key,item]) => ({id: key, ...item })); 
   const canAfford = player.coins >= selectedItem?.cost;
-  const [reward] = useState(() => rollReward())
-  function rollReward(){
+  const [choice] = useState(() => rollchoice())
+  function rollchoice(){
     if (tileType === 'chest'){
       const chestItems = Object.entries(items).filter(([key, item]) => item.chest).map(([key,item]) => ({ id: key, ...item })); 
       const chestIndex = Math.floor(Math.random() * chestItems.length);
@@ -56,8 +56,8 @@ function DynamicPopup({ tileType, onClose, player, handleBuy}) {
 
       {tileType === 'chest' && (
         <>
-          <p> {reward.label} </p>
-          <button onClick={()=>onClose(reward)} className="tileBtn"> Claim </button>
+          <p> {choice.label} </p>
+          <button onClick={()=>onClose(choice)} className="tileBtn"> Claim </button>
         </>
       )}
 
