@@ -90,6 +90,7 @@ function App() {
   }
 
   function handleUseItem(item){
+    if (hostView) return; 
     setPlayers((prev) =>
       prev.map((p) => 
         p.id === myPlayer.id 
@@ -127,6 +128,7 @@ function App() {
   }
 
       function handleBuy(item, state){
+        if (hostView) return; 
         setPlayers((prev) => 
           prev.map((p) => {
             if (p.id !== currPlayer.id || p.coins < item.cost) return p; 
@@ -145,6 +147,11 @@ function App() {
       }
 
   function handleClosePopup(result){
+    if (preview){
+      setPopup(null);
+      setPreview(false);
+      return; 
+    }
     setPlayers((prevPlayers) =>
       prevPlayers.map((p) =>
         p.id === currPlayer.id
@@ -170,7 +177,8 @@ function App() {
 
   function handleHostView(tile){
     if (tile.type === 'normal') return;
-    setPreview(false); 
+    setPreview(true); 
+
     setPopup(tile);
   }
   return (
