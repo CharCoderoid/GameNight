@@ -5,7 +5,7 @@ function Tile({ player, tileItem, c, onClick, host }) {
 }
 
 
-function Board({ tileGrid, players, atStartSpun, current, move, land, popupOpen, host}) {
+function Board({ tileGrid, players, atStartSpun, current, move, land, popupOpen, host, hostPreview}) {
 
   return (
     <div className="board-page">
@@ -29,7 +29,7 @@ function Board({ tileGrid, players, atStartSpun, current, move, land, popupOpen,
                 const compareCol = Math.abs(colIndex - current?.col); 
                 const validMove = !atStartSpun && compareRow + compareCol === 1 && current?.moves > 0 && !popupOpen; 
                 return (
-                  <Tile key={`${rowIndex} - ${colIndex}`}  player={sortedPlayer} tileItem={tileObj} c={validMove ? 'validTile' : ''} onClick={()=> validMove && move(rowIndex, colIndex)} host={host}/>
+                  <Tile key={`${rowIndex} - ${colIndex}`}  player={sortedPlayer} tileItem={tileObj} c={validMove ? 'validTile' : ''} onClick={()=> host ? hostPreview(tileObj) : validMove && move(rowIndex, colIndex)} host={host}/>
                 );
               })}
             </div>

@@ -61,12 +61,13 @@ function App() {
   const [boardGrid, setBoard] = useState(() => generateBoard(tileItems, 5, 5));
   const [turnIndex, setTurnIndex] = useState(-1);
   const [gameView, setGameView] = useState(false);
-  const [hostView, setHostView] = useState(false);
   const [start, setStart] = useState(true);
-
+  
   const myPlayer = players[0]; //The player logged in
   const [selectedPlayer, setSelected] = useState(myPlayer);
   const [popup, setPopup] = useState(null);
+  const [hostView, setHostView] = useState(false);
+  const [preview, setPreview] = useState(false); 
   
   const inPlay = players.filter((p) => p.playing === true);
   const currPlayer = turnIndex !== -1 ? inPlay[turnIndex] : -1;
@@ -166,6 +167,12 @@ function App() {
     setSelected(player);
     setPage("card");
   }
+
+  function handleHostView(tile){
+    if (tile === 'normal') return;
+    setPreview(false); 
+    setPopup(tile);
+  }
   return (
     <>
       <header>
@@ -226,6 +233,7 @@ function App() {
             land={handleLand}
             popupOpen={Boolean(popup)}
             host={hostView}
+            hostPreview={handleHostView}
           />
         )}
 
