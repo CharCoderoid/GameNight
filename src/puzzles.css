@@ -1,6 +1,5 @@
 .screen {
     max-width: 80ch;
-    margin: 0.5rem;
     h2{
         font-size: 2rem;
     }
@@ -10,7 +9,6 @@
 .keynote {
     display: flex;
     flex-direction: column;
-    margin: 1.5rem;
     gap: 1.5rem;
 }
 
@@ -126,19 +124,19 @@ ol {
 .smallBtn, .nextBtn {
     border: 1px solid black;
     cursor: pointer;
+    padding: 0.5rem;
+    margin: 0.5rem;
 }
 
 .smallBtn {
     background: none;
     width:10%;
-    margin: 0.5rem;
     border-radius: 50%;
-    padding: 0.5rem;
+    
 }
 
 .nextBtn {
-    padding: 0.5rem;
-    margin: 0.5rem;
+    
     border-radius: 1.5rem;
     width: 80%;
     align-self: center;
