@@ -46,6 +46,6 @@ export const tileItems = {
 
   export const puzzles = {
     'buttons' : {name: 'Press The Button', description: 'Three buttons, one answer. Press the correct button based on the notes given or face the consequence'},
-    'basket' : {name: 'The Special Basket', description: 'This is no ordinary basket because only certain things can go in it. Guess what the rule for the basket is to win'},
+    'lock' : {name: 'Locked Out', description: 'It is like wordle but with numbers. Guess the 5 number combo '}
 
   }
