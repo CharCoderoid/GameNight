@@ -30,7 +30,7 @@ function LockPzl({ onClose }) {
   const [screen, setScreen] = useState("instruct");
   const [guess, setGuess] = useState([]);
   const [currGuess, setCurrGuess] = useState('');
-  const target = "12345";
+  const [target] = useState(() => Array.from({length: 5}, () => Math.floor(Math.random() * 6) + 1).join(''));
   function handleSubmit(e){
     e.preventDefault();
     if (currGuess.length !== 5) return; 
