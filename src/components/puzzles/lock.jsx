@@ -117,8 +117,8 @@ function LockPzl({ onClose }) {
         <div className="keynote">
             <h3>Uh oh. Locked out</h3>
             <h4>The code: {target} </h4>
-            <p>Oops it seems you have used up all your attempts to unlock the lock that you got locked out. In order to move on, you must pay 10 coins. </p>
-            <button className="nextBtn" onClick={() => onClose({stat: 'coins', effects: -10})}>Uh oh, pay 10 coins</button>
+            <p>Oops it seems you have used up all your attempts to unlock the lock that you got locked out. In order to move on, you must pay 5 coins. </p>
+            <button className="nextBtn" onClick={() => onClose({stat: 'coins', effects: -5})}>Uh oh, pay 5 coins</button>
         </div>
       )}
     </div>
