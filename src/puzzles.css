@@ -28,6 +28,7 @@ ol {
     margin: .75rem;
     padding: .75rem;
     border-radius: 2.5rem;
+    gap: 0.5rem;
     box-shadow: 0 5px 5px;
 }
 
