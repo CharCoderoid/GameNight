@@ -48,5 +48,6 @@ export const tileItems = {
     'buttons' : {name: 'Press The Button', description: 'Three buttons, one answer. Press the correct button based on the notes given or face the consequence'},
     'lock' : {name: 'Locked Out', description: 'It is like wordle but with numbers. Guess the 5 number combo '},
     'basket' : {name: 'The Special Basket', description: 'You have 10 attempts to see what goes in or out the basket and figure out the rule'},
+    'trivia' : {name: 'The Trivia Spectacular', description: 'Solve 5 trivia questions to pass'},
 
   }

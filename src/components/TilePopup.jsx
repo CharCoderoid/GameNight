@@ -3,6 +3,7 @@ import { items, puzzles } from "../tileData";
 import ButtonsPzl from "./puzzles/buttons"
 import LockPzl from "./puzzles/lock";
 import BasketPzl from "./puzzles/basket";
+import TriviaPzl from "./puzzles/trivia";
 function DynamicPopup({ tileType, onClose, player, handleBuy}) {
   const [selectedItem, setSelectedItem] = useState(null); 
   const shopItems = Object.entries(items).filter(([key, item]) => item.shop).map(([key,item]) => ({id: key, ...item })); 
@@ -64,7 +65,7 @@ function DynamicPopup({ tileType, onClose, player, handleBuy}) {
       )}
 
       {tileType === 'puzzle' && (
-        <BasketPzl onClose={onClose}/>
+        <TriviaPzl onClose={onClose}/>
       )}
     </>
   )

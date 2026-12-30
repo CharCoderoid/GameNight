@@ -198,3 +198,17 @@ ol {
 .item-out {
     background-color: #f3d1d1;
 }
+
+/* Trivia Puzzle */
+
+.questions {
+    background-color: #e2edf9;
+    padding: 1.5rem;
+    font-weight: bold;
+    box-shadow: 0 5px 5px;
+    border-radius: 2rem;
+
+    p {
+        text-decoration: underline;
+    }
+}
