@@ -8,16 +8,23 @@ function DynamicPopup({ tileType, onClose, player, handleBuy}) {
   const [selectedItem, setSelectedItem] = useState(null); 
   const shopItems = Object.entries(items).filter(([key, item]) => item.shop).map(([key,item]) => ({id: key, ...item })); 
   const canAfford = player.coins >= selectedItem?.cost;
-  const [choice] = useState(() => rollchoice())
-  function rollchoice(){
+  const [choice] = useState(() => rollChoice())
+  function rollChoice(){
     if (tileType === 'chest'){
       const chestItems = Object.entries(items).filter(([key, item]) => item.chest).map(([key,item]) => ({ id: key, ...item })); 
       const chestIndex = Math.floor(Math.random() * chestItems.length);
       const chestChose = chestItems[chestIndex]; 
       return {label: `You found ${chestChose.name}! (+ ${chestChose.effects} ${chestChose.stat})`, stat: chestChose.stat, effects: chestChose.effects}; 
     }
+
+    else if (tileType === 'puzzle') {
+      const puzzleList = Object.values(puzzles); 
+      const randInd = Math.floor(Math.random() * puzzleList.length);
+      return puzzleList[randInd];
+    }
   }
 
+  const Selected = choice?.component; 
   return (
     <>
       {tileType === 'shop' && (
@@ -64,8 +71,8 @@ function DynamicPopup({ tileType, onClose, player, handleBuy}) {
         </>
       )}
 
-      {tileType === 'puzzle' && (
-        <TriviaPzl onClose={onClose}/>
+      {tileType === 'puzzle' && Selected && (
+        <Selected onClose={onClose}/>
       )}
     </>
   )

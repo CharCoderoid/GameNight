@@ -1,4 +1,7 @@
-
+import ButtonsPzl from "./components/puzzles/buttons"
+import LockPzl from "./components/puzzles/lock";
+import BasketPzl from "./components/puzzles/basket";
+import TriviaPzl from "./components/puzzles/trivia";
 export const tileItems = {
     'shop' : {title: 'Shop Tile', description: 'Buy items using coins', amount: 1, color: '#FFF9EE'},
     'normal' : {title: 'Normal Tile', description: 'Nothing', amount: 4, color: '#B3B3B3'},
@@ -45,9 +48,8 @@ export const tileItems = {
   }
 
   export const puzzles = {
-    'buttons' : {name: 'Press The Button', description: 'Three buttons, one answer. Press the correct button based on the notes given or face the consequence'},
-    'lock' : {name: 'Locked Out', description: 'It is like wordle but with numbers. Guess the 5 number combo '},
-    'basket' : {name: 'The Special Basket', description: 'You have 10 attempts to see what goes in or out the basket and figure out the rule'},
-    'trivia' : {name: 'The Trivia Spectacular', description: 'Solve 5 trivia questions to pass'},
-
+    'buttons' : {name: 'Press The Button', description: 'Three buttons, one answer. Press the correct button based on the notes given or face the consequence', component: ButtonsPzl},
+    'lock' : {name: 'Locked Out', description: 'It is like wordle but with numbers. Guess the 5 number combo', component: LockPzl},
+    'basket' : {name: 'The Special Basket', description: 'You have 10 attempts to see what goes in or out the basket and figure out the rule', component: BasketPzl},
+    'trivia' : {name: 'The Trivia Spectacular', description: 'Solve 5 trivia questions to pass', component: TriviaPzl}
   }
