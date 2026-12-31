@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { items, puzzles, fightTypes, battleBoss } from "../tileData";
+import Puzzles from "./puzzles";
 
 function DynamicPopup({ tileType, onClose, player, handleBuy}) {
   const [selectedItem, setSelectedItem] = useState(null); 
@@ -21,7 +22,6 @@ function DynamicPopup({ tileType, onClose, player, handleBuy}) {
     }
   }
 
-  const Selected = choice?.component; 
   return (
     <>
       {tileType === 'shop' && (
@@ -68,8 +68,8 @@ function DynamicPopup({ tileType, onClose, player, handleBuy}) {
         </>
       )}
 
-      {tileType === 'puzzle' && Selected && (
-        <Selected onClose={onClose}/>
+      {tileType === 'puzzle' && (
+        <Puzzles chosen={choice} onClose={onClose}/>
       )}
     </>
   )

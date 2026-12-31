@@ -47,12 +47,53 @@ export const tileItems = {
     'shield' : {name: 'Shield', stat: 'hp', effects: 0, chest: false, shop: true, cost: 5, description: 'Block an attack to keep your hp safe! Better safe than sorry'},
   }
 
-  export const puzzles = {
-    'buttons' : {name: 'Press The Button', description: 'Three buttons, one answer. Press the correct button based on the notes given or face the consequence', component: ButtonsPzl},
-    'lock' : {name: 'Locked Out', description: 'It is like wordle but with numbers. Guess the 5 number combo', component: LockPzl},
-    'basket' : {name: 'The Special Basket', description: 'You have 10 attempts to see what goes in or out the basket and figure out the rule', component: BasketPzl},
-    'trivia' : {name: 'The Trivia Spectacular', description: 'Solve 5 trivia questions to pass', component: TriviaPzl}
-  }
+export const puzzles = {
+  buttons: {
+    name: "Press The Button",
+    description:
+      "Three buttons, one answer. Press the correct button based on the notes given or face the consequence",
+    instruct:
+      "You are in an empty lab with three buttons and a notepad. Read the clues carefully to identify the correct button. Choosing incorrectly has consequences.",
+    winMsg: "You found the correct button and earned 5 points.",
+    reward: { stat: "points", effects: 5 },
+    lossMsg: "The wrong button has a dangerous effect.",
+    loss: { stat: "hp", effects: -7 },
+    component: ButtonsPzl,
+  },
+  lock: {
+    name: "Locked Out",
+    description: "It is like wordle but with numbers. Guess the 5 number combo within 6 attempts. Gray means the number is not in the combination, yellow means the number is in the combo but wrong spot, and green means correct spot",
+    instruct: "It seems that this tile is locked by a number combo that is 5 numbers long with the digits going from 1-6 That means there are over 1,000 possibilities. There even might be repeats. You will be here all day! But luckily I have a tool to help you figure it out. It is basically like wordle where the gray means the number is not in the combination, yellow means it is but wrong spot, and green means it is the correct number in the right spot.  You get 6 attempts. OKAY GOOD LUCK",
+    winMsg: "You successfully cracked the code! Looks like under the tile was 5 points. The hard work was worth it!",
+    reward: { stat: "points", effects: 5 },
+    lossMsg: 'Oops it seems you have used up all your attempts to unlock the lock that you got locked out. In order to move on, you must pay 5 coins.',
+    loss: {stat: 'coins', effects: -5},
+    component: LockPzl,
+  },
+  basket: {
+    name: "The Special Basket",
+    description:
+      "You have 10 attempts to see what goes in or out the basket and figure out the rule",
+    instruct:
+      "A mysterious being owns this basket. Try 10 items to discover what goes in (green) and what stays out (red), then submit your guess for the rule. A correct guess earns 10 HP; a wrong guess costs 10 coins.",
+    winMsg: "The being heals you for figuring out the rule.",
+    reward: { stat: "hp", effects: 10 },
+    lossMsg: "The being takes 10 coins for the incorrect guess.",
+    loss: { stat: "coins", effects: -10 },
+    component: BasketPzl,
+  },
+  trivia: {
+    name: "The Trivia Spectacular",
+    description: "Solve 5 trivia questions to pass",
+    instruct:
+      "The wizard challenges you to answer five trivia questions. Answer all five correctly to earn 5 points; one wrong answer costs 10 HP.",
+    winMsg: "The wizard rewards your knowledge with 5 points.",
+    reward: { stat: "points", effects: 5 },
+    lossMsg: "The wizard attacks you for a wrong answer.",
+    loss: { stat: "hp", effects: -10 },
+    component: TriviaPzl,
+  },
+};
 
   export const fightTypes = {
     'math': {name: 'Math Battle', description: 'Solve these math equations to make these bosses lose hp. But if you get it wrong, you will lose the difference between the answer and your answer.'},
