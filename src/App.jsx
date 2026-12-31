@@ -12,6 +12,19 @@ import { tileItems, generateBoard } from "./tileData";
 function App() {
   const [page, setPage] = useState("board");
   const [currPage, setCurrPage] = useState("wheel"); //Current game view page
+  const dummy = {
+      id: 'host-dummy',
+      role: "Host",
+      name: "Host Dummy",
+      symbol: "👁️",
+      points: 0,
+      coins: 10,
+      hp: 100,
+      row: 2,
+      col: 2,
+      inv: [],
+      moves: 0,
+    }
   const [players, setPlayers] = useState([
     {
       id: 1,
@@ -307,7 +320,7 @@ function App() {
         {popup && (
           <PopupPage
             tile={popup}
-            player={currPlayer}
+            player={currPlayer?.name ? currPlayer : dummy}
             onClose={handleClosePopup}
             handleBuy={handleBuy}
           />
