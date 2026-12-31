@@ -53,3 +53,16 @@ export const tileItems = {
     'basket' : {name: 'The Special Basket', description: 'You have 10 attempts to see what goes in or out the basket and figure out the rule', component: BasketPzl},
     'trivia' : {name: 'The Trivia Spectacular', description: 'Solve 5 trivia questions to pass', component: TriviaPzl}
   }
+
+  export const fightTypes = {
+    'math': {name: 'Math Battle', description: 'Solve these math equations to make these bosses lose hp. But if you get it wrong, you will lose the difference between the answer and your answer.'},
+    'category': {name: 'Category Concentration', description: 'Name as much stuff in the given category that has not been said by you or the boss in the given time.'},
+    'intuition': {name: 'Intuition Fruition', description: 'Pick between two choices to see if your intuition is correct to help defeat the boss'},
+  }
+
+  export const battleBoss = {
+    'evelrenna' : {boss: 'Evelrenna', fightTypes: 'math' },
+    'wither' : {boss: 'Wither', fightTypes: 'intuition' },
+    'herobrine' : {boss: 'Herobrine', fightTypes: 'category' },
+    'buffalo' : {boss: 'Buffalo', fightTypes: 'category' },
+  }

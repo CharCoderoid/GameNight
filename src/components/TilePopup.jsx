@@ -1,9 +1,6 @@
 import { useState } from "react";
-import { items, puzzles } from "../tileData";
-import ButtonsPzl from "./puzzles/buttons"
-import LockPzl from "./puzzles/lock";
-import BasketPzl from "./puzzles/basket";
-import TriviaPzl from "./puzzles/trivia";
+import { items, puzzles, fightTypes, battleBoss } from "../tileData";
+
 function DynamicPopup({ tileType, onClose, player, handleBuy}) {
   const [selectedItem, setSelectedItem] = useState(null); 
   const shopItems = Object.entries(items).filter(([key, item]) => item.shop).map(([key,item]) => ({id: key, ...item })); 
