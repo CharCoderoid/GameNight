@@ -26,7 +26,7 @@ function genDots(guessStr, targetStr) {
 
     return result; 
 }
-function LockPzl({ onWin, onLose }) {
+function LockPzl({ onWin, onLose, hostView }) {
   const [guess, setGuess] = useState([]);
   const [currGuess, setCurrGuess] = useState('');
   const [target] = useState(() => Array.from({length: 5}, () => Math.floor(Math.random() * 6) + 1).join(''));
@@ -40,6 +40,7 @@ function LockPzl({ onWin, onLose }) {
   }
   return (
         <>
+        <p> {hostView ? `Answer: ${target}` : ''} </p>
           <form onSubmit={handleSubmit} className="lockGuess">
             <input type="text" value={currGuess} onChange={(e) => setCurrGuess(e.target.value.replace(/[^1-6]/g, '').slice(0,5))} />
             <button type="submit" className="nextBtn"> Submit </button>

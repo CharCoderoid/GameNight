@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Puzzles({ chosen, onClose }) {
+function Puzzles({ chosen, onClose, hostView }) {
   const [screen, setScreen] = useState("instruct");
   const Selected = chosen.component;
   const [msg, setMsg] = useState('');
@@ -48,7 +48,7 @@ function Puzzles({ chosen, onClose }) {
             ?
           </button>
 
-          <Selected onWin={handleWin} onLose={handleLose} />
+          <Selected onWin={handleWin} onLose={handleLose} hostView={hostView}/>
         </>
       )}
 

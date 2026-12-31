@@ -18,7 +18,7 @@ function App() {
       name: "Host Dummy",
       symbol: "👁️",
       points: 0,
-      coins: 10,
+      coins: 100,
       hp: 100,
       row: 2,
       col: 2,
@@ -83,7 +83,7 @@ function App() {
   const [preview, setPreview] = useState(false);
 
   const inPlay = players.filter((p) => p.playing === true);
-  const currPlayer = turnIndex !== -1 ? inPlay[turnIndex] : -1;
+  const currPlayer = (turnIndex !== -1 && !hostView) ? inPlay[turnIndex] : dummy;
   const inspectedPlayer =
     players.find((p) => p.id === selectedPlayer.id) || players;
 
@@ -299,7 +299,7 @@ function App() {
 
         {page === "card" && (
           <Card
-            player={inspectedPlayer}
+            player={!hostView ? inspectedPlayer : dummy }
             onUse={handleUseItem}
             onBack={() => setPage("scoreboard")}
             isMe={inspectedPlayer.id === myPlayer.id}
@@ -320,9 +320,10 @@ function App() {
         {popup && (
           <PopupPage
             tile={popup}
-            player={currPlayer?.name ? currPlayer : dummy}
+            player={currPlayer}
             onClose={handleClosePopup}
             handleBuy={handleBuy}
+            hostView={hostView}
           />
         )}
       </main>

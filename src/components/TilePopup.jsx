@@ -3,7 +3,7 @@ import { items, puzzles, battleBoss } from "../tileData";
 import Puzzles from "./puzzles";
 import Battle from "./battle";
 
-function DynamicPopup({ tileType, onClose, player, handleBuy}) {
+function DynamicPopup({ tileType, onClose, player, handleBuy, hostView}) {
   const [selectedItem, setSelectedItem] = useState(null); 
   const shopItems = Object.entries(items).filter(([key, item]) => item.shop).map(([key,item]) => ({id: key, ...item })); 
   const canAfford = player.coins >= selectedItem?.cost;
@@ -76,18 +76,18 @@ function DynamicPopup({ tileType, onClose, player, handleBuy}) {
       )}
 
       {tileType === 'puzzle' && (
-        <Puzzles  chosen={choice} onClose={onClose}/>
+        <Puzzles  chosen={choice} onClose={onClose} hostView={hostView}/>
       )}
 
       {tileType === 'battle' && (
         <>
-          <Battle player={player} chosen={choice} onClose={onClose}/>
+          <Battle player={player} chosen={choice} onClose={onClose} hostView={hostView}/>
         </>
       )}
     </>
   )
 }
-function PopupPage({ tile, player, onClose, handleBuy }) {
+function PopupPage({ tile, player, onClose, handleBuy, hostView }) {
   const [step, setStep] = useState(1);
   return (
     <div className="popup-container">
@@ -113,7 +113,7 @@ function PopupPage({ tile, player, onClose, handleBuy }) {
         )}
         {step === 2 && (
           <>
-            <DynamicPopup tileType={tile.type} player={player} onClose={onClose}handleBuy={handleBuy}/>
+            <DynamicPopup tileType={tile.type} player={player} onClose={onClose}handleBuy={handleBuy} hostView={hostView}/>
           </>
         )}
       </div>

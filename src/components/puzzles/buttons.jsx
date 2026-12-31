@@ -15,7 +15,7 @@ function Clues({ clues }) {
   );
 }
 
-function ButtonsPzl({ onWin, onLose }) {
+function ButtonsPzl({ onWin, onLose, hostView }) {
   const [screen, setScreen] = useState("pzl");
   const clueSet = [
     {
@@ -61,6 +61,7 @@ function ButtonsPzl({ onWin, onLose }) {
     <>
       {screen === "pzl" && (
         <>
+          <p> {hostView ? `Answer: Button #${chosen.ans}` : ''} </p>
           <p className="warning">Beware: Potential Danger Zone</p>
           <div className="btn-container">
             {[1, 2, 3].map((button) => (

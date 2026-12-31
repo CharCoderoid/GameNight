@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function BasketPzl({ onWin, onLose }) {
+function BasketPzl({ onWin, onLose, hostView }) {
   const [items, setItems] = useState([]);
   const [curr, setCurr] = useState("");
   const [stage, setStage] = useState("items");
@@ -35,6 +35,7 @@ function BasketPzl({ onWin, onLose }) {
   return (
     <>
       <p>{stage === "items" ? "Try items" : "Guess the rule"}</p>
+      <p> {hostView ? `answer: ${chosen.targetPhrase}`  : ''} </p>
       <form onSubmit={handleSubmit} className="lockGuess">
         <input
           type="text"

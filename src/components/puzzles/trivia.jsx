@@ -62,7 +62,7 @@ function getRandomQuestions(bank, count) {
   return shuffled.slice(0, count);
 }
 
-function TriviaPzl({ onWin, onLose }) {
+function TriviaPzl({ onWin, onLose, hostView }) {
   const [questions] = useState(() => getRandomQuestions(qSet, 5));
   const [currInd, setCurrInd] = useState(0);
   const activeQuestion = questions[currInd];
@@ -83,6 +83,7 @@ function TriviaPzl({ onWin, onLose }) {
         <h3>Question {currInd + 1} of {questions.length}</h3>
         <p>{activeQuestion.question}</p>
       </div>
+        <p>{hostView ? `Answer: ${activeQuestion.ans}` : ''}</p>
       <div className="btn-container">
         {activeQuestion.options.map((choice) => (
           <button
