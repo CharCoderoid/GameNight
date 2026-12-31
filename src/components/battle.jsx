@@ -50,7 +50,9 @@ function Battle({ player, chosen, onClose }) {
 
         {screen === 'loss' && (
             <>
-                <p>Boo</p>
+                <h3> Ouch! It seems that you have been defeated by {chosen.name} </h3>
+                <p> Better luck next time... don't give up so soon </p>
+                <button onClick={() => onClose({hp: 5})} className="nextBtn">Defeated... </button>
             </>
         )}
     </div>
