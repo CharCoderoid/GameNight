@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { items, puzzles, fightTypes, battleBoss } from "../tileData";
+import { items, puzzles, battleBoss } from "../tileData";
 import Puzzles from "./puzzles";
+import Battle from "./battle";
 
 function DynamicPopup({ tileType, onClose, player, handleBuy}) {
   const [selectedItem, setSelectedItem] = useState(null); 
@@ -19,6 +20,12 @@ function DynamicPopup({ tileType, onClose, player, handleBuy}) {
       const puzzleList = Object.values(puzzles); 
       const randInd = Math.floor(Math.random() * puzzleList.length);
       return puzzleList[randInd];
+    }
+
+    else if (tileType === 'battle') {
+      const bossList = Object.values(battleBoss); 
+      const randInt = Math.floor(Math.random()*bossList.length);
+      return bossList[0]; 
     }
   }
 
@@ -69,7 +76,13 @@ function DynamicPopup({ tileType, onClose, player, handleBuy}) {
       )}
 
       {tileType === 'puzzle' && (
-        <Puzzles chosen={choice} onClose={onClose}/>
+        <Puzzles  chosen={choice} onClose={onClose}/>
+      )}
+
+      {tileType === 'battle' && (
+        <>
+          <Battle player={player} chosen={choice} onClose={onClose}/>
+        </>
       )}
     </>
   )

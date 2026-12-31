@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import "./components.css";
-import "./puzzles.css"
+import "./puzzles.css";
 import Board from "./components/board";
 import Card from "./components/playercard";
 import Scoreboard from "./components/scoreboard";
@@ -62,13 +62,13 @@ function App() {
   const [turnIndex, setTurnIndex] = useState(-1);
   const [gameView, setGameView] = useState(false);
   const [start, setStart] = useState(true);
-  
+
   const myPlayer = players[0]; //The player logged in
   const [selectedPlayer, setSelected] = useState(myPlayer);
   const [popup, setPopup] = useState(null);
   const [hostView, setHostView] = useState(false);
-  const [preview, setPreview] = useState(false); 
-  
+  const [preview, setPreview] = useState(false);
+
   const inPlay = players.filter((p) => p.playing === true);
   const currPlayer = turnIndex !== -1 ? inPlay[turnIndex] : -1;
   const inspectedPlayer =
@@ -89,12 +89,21 @@ function App() {
     });
   }
 
-  function handleUseItem(item){
-    if (hostView) return; 
+  function handleUseItem(item) {
+    if (hostView) return;
     setPlayers((prev) =>
-      prev.map((p) => 
-        p.id === myPlayer.id 
-          ? {...p, [item.stat]: (p[item.stat] || 0) + item.effects, inv: p.inv.filter((invItem) => invItem.instanceId !== item.instanceId) } : p))
+      prev.map((p) =>
+        p.id === myPlayer.id
+          ? {
+              ...p,
+              [item.stat]: (p[item.stat] || 0) + item.effects,
+              inv: p.inv.filter(
+                (invItem) => invItem.instanceId !== item.instanceId,
+              ),
+            }
+          : p,
+      ),
+    );
   }
 
   function handleMove(row, column) {
@@ -123,44 +132,55 @@ function App() {
     );
 
     const landTile = boardGrid[row][column];
-    if (landTile.type !== 'normal') setPopup(landTile);
+    if (landTile.type !== "normal") setPopup(landTile);
     else handleEndTurn();
   }
 
-      function handleBuy(item, state){
-        if (hostView) return; 
-        setPlayers((prev) => 
-          prev.map((p) => {
-            if (p.id !== currPlayer.id || p.coins < item.cost) return p; 
-            const update = {...p, coins: p.coins - item.cost}
-      
-            if (state === "save") update.inv = [
-          ...(p.inv || []),
-          { ...item, instanceId: crypto.randomUUID() },
-        ];
-            else if (state === "use") update[item.stat] = (p[item.stat] || 0) + item.effects
+  function handleBuy(item, state) {
+    if (hostView) return;
+    setPlayers((prev) =>
+      prev.map((p) => {
+        if (p.id !== currPlayer.id || p.coins < item.cost) return p;
+        const update = { ...p, coins: p.coins - item.cost };
 
-            return update; 
-          })
-        )
-        
-      }
+        if (state === "save")
+          update.inv = [
+            ...(p.inv || []),
+            { ...item, instanceId: crypto.randomUUID() },
+          ];
+        else if (state === "use")
+          update[item.stat] = (p[item.stat] || 0) + item.effects;
 
-  function handleClosePopup(result){
-    if (preview){
+        return update;
+      }),
+    );
+  }
+
+  function handleClosePopup(result) {
+    if (preview) {
       setPopup(null);
       setPreview(false);
-      return; 
+      return;
     }
-    setPlayers((prevPlayers) =>
-      prevPlayers.map((p) =>
-        p.id === currPlayer.id
-          ? { ...p, [result.stat]: (p[result.stat] || 0) + result.effects }
-          : p,
-      ),
-    );
-    setPopup(null);
-    handleEndTurn(); 
+    if (result) {
+      setPlayers((prevPlayers) =>
+        prevPlayers.map((p) => {
+          if (p.id === currPlayer.id) {
+            const updated = {...p };
+
+            if (result.stat) updated[result.stat] = Math.max(0, p[result.stat] || 0) + result.effects; 
+
+            if (result.hp !== undefined) updated.hp = result.hp;
+
+            return updated; 
+          }
+
+          return p; 
+        })
+      )
+      setPopup(null);
+      handleEndTurn();
+    }
   }
   function handleEndTurn() {
     setTurnIndex((prevIndex) => (prevIndex + 1) % inPlay.length);
@@ -175,9 +195,9 @@ function App() {
     setPage("card");
   }
 
-  function handleHostView(tile){
-    if (tile.type === 'normal') return;
-    setPreview(true); 
+  function handleHostView(tile) {
+    if (tile.type === "normal") return;
+    setPreview(true);
 
     setPopup(tile);
   }
@@ -185,18 +205,24 @@ function App() {
     <>
       <header>
         <div className="left">
-        <button
-          onClick={() => {
-            setGameView((prev) => !prev);
-            setPage(currPage);
-          }}
-          className="gameview navBtn"
-        >
-          {gameView ? "Exit Game View" : "Game View"}
-        </button>
-          <button onClick={() => {
-            setHostView((prev) => !prev);
-          }} className="navBtn"> {hostView ? "Exit Host View" : "Host View"} </button> 
+          <button
+            onClick={() => {
+              setGameView((prev) => !prev);
+              setPage(currPage);
+            }}
+            className="gameview navBtn"
+          >
+            {gameView ? "Exit Game View" : "Game View"}
+          </button>
+          <button
+            onClick={() => {
+              setHostView((prev) => !prev);
+            }}
+            className="navBtn"
+          >
+            {" "}
+            {hostView ? "Exit Host View" : "Host View"}{" "}
+          </button>
         </div>
         <div className="title"> Game Night </div>
         <nav>
@@ -278,7 +304,14 @@ function App() {
         {page === "scoreboard" && (
           <Scoreboard players={inPlay} selectPlayer={handleSelectPlayer} />
         )}
-        {popup && <PopupPage tile={popup} player={currPlayer} onClose={handleClosePopup} handleBuy={handleBuy}/>}
+        {popup && (
+          <PopupPage
+            tile={popup}
+            player={currPlayer}
+            onClose={handleClosePopup}
+            handleBuy={handleBuy}
+          />
+        )}
       </main>
     </>
   );
