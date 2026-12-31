@@ -41,7 +41,7 @@ function LockPzl({ onWin, onLose, hostView }) {
   return (
         <>
         <p> {hostView ? `Answer: ${target}` : ''} </p>
-          <form onSubmit={handleSubmit} className="lockGuess">
+          <form onSubmit={handleSubmit} className="inputType">
             <input type="text" value={currGuess} onChange={(e) => setCurrGuess(e.target.value.replace(/[^1-6]/g, '').slice(0,5))} />
             <button type="submit" className="nextBtn"> Submit </button>
           </form>

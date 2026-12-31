@@ -36,7 +36,7 @@ function BasketPzl({ onWin, onLose, hostView }) {
     <>
       <p>{stage === "items" ? "Try items" : "Guess the rule"}</p>
       <p> {hostView ? `answer: ${chosen.targetPhrase}`  : ''} </p>
-      <form onSubmit={handleSubmit} className="lockGuess">
+      <form onSubmit={handleSubmit} className="inputType">
         <input
           type="text"
           value={curr}

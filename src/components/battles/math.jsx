@@ -36,8 +36,9 @@ function MathBattle({boss, onHit, damage}) {
             onHit(boss.hit);
             setFeedback(`Hit! -${boss.hit} hp`);
         } else {
-            damage(boss.damage); 
-            setFeedback(`Ouch! -${boss.damage} hp`);
+            const dmg = Math.abs(equation.ans - Number(guess))
+            damage(dmg); 
+            setFeedback(`Ouch! -${dmg} hp`);
         }
 
         setGuess('');
@@ -47,9 +48,9 @@ function MathBattle({boss, onHit, damage}) {
         <>
             <p>{equation.q}</p>
             <p>{feedback}</p>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} className="inputType">
                 <input type="number" value={guess} onChange={(e) => setGuess(e.target.value)} autoFocus placeholder="answer..." className="math"/>
-                <button type="submit"> Strike! </button>
+                <button type="submit" className="nextBtn"> Strike! </button>
             </form>
         </>
     )
