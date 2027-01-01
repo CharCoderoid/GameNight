@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { fightTypes } from "../tileData";
+
 function Battle({ player, chosen, onClose }) {
     const [screen, setScreen] = useState("start");
     const [bossHp, setBossHp] = useState(chosen.hp); 
@@ -8,6 +9,8 @@ function Battle({ player, chosen, onClose }) {
     const fight = fightTypes[chosen.fightTypes];
     const Battle = fight.component;
     const conf = fightTypes[chosen.fightTypes].config[chosen.difficulty];
+    const mins = fight.hasTimer ? Math.floor(conf / 60) : 0;
+    const secs = fight.hasTimer ? String(conf % 60).padStart(2, '0') : 0;
 
     function handleHit(dmg) {
         const nextBossHP = Math.max(0, bossHp - dmg);
@@ -20,6 +23,7 @@ function Battle({ player, chosen, onClose }) {
         setPlayerHp(nextPlayerHP);
         if (nextPlayerHP === 0) setScreen('loss')
     }
+
   return (
     <div className="screen">
         {screen === 'start' && (
@@ -28,6 +32,7 @@ function Battle({ player, chosen, onClose }) {
                 <p>Difficulty: {chosen.difficulty} </p>
                 <p>Battle type: {fight.name} </p>
                 <p>{fight.description}</p>
+                <p>{fight.hasTimer ? `Timer: ${mins}:${secs}` : '' }</p>
 
                 <button className="nextBtn" onClick={() => setScreen('fight')}> Enter Fight </button>
             </div>
