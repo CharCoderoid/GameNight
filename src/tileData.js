@@ -232,7 +232,7 @@ export const fightTypes = {
     description:
       "Name as much stuff in the given category that has not been said by you or the boss in the given time. Each valid answer given is a hit to the boss while an invalid guess or repeated guess causes an attack to you. Win by getting the boss's hp to 0",
     hasTimer: true,
-    config: { easy: 120, medium: 60, hard: 30 },
+    config: { easy: 120, medium: 90, hard: 60 },
     component: CategoryBattle,
   },
   intuition: {
