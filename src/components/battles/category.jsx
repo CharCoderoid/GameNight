@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { fightTypes } from "../../tileData";
 
 const categories = [
   {
@@ -160,19 +161,17 @@ const categories = [
   },
 ];
 
-const config = {easy: 120, medium: 60, hard: 30};
-
 function pickCategory() {
     const catList =Object.values(categories)
   const randInd = Math.floor(Math.random() * catList.length);
   return catList[randInd];
 }
 
-function CategoryBattle({ boss, onHit, damage }) {
+function CategoryBattle({ boss, config, onHit, damage }) {
   const [category, setCat] = useState(() => pickCategory());
   const [used, setUsed] = useState([]);
   const [guess, setGuess] = useState("");
-  const [time, setTime] = useState(() => config[boss.difficulty] || 60);
+  const [time, setTime] = useState(() => (typeof config === "number" ? config : 60));
   const [feedback, setFeedback] = useState("");
   function handleSubmit(e) {
     e.preventDefault();

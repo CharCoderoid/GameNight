@@ -4,6 +4,7 @@ import BasketPzl from "./components/puzzles/basket";
 import TriviaPzl from "./components/puzzles/trivia";
 
 import MathBattle from "./components/battles/math";
+import CategoryBattle from "./components/battles/category";
 export const tileItems = {
   shop: {
     title: "Shop Tile",
@@ -176,12 +177,16 @@ export const puzzles = {
   },
   lock: {
     name: "Locked Out",
-    description: "It is like wordle but with numbers. Guess the 5 number combo within 6 attempts. Gray means the number is not in the combination, yellow means the number is in the combo but wrong spot, and green means correct spot",
-    instruct: "It seems that this tile is locked by a number combo that is 5 numbers long with the digits going from 1-6 That means there are over 1,000 possibilities. There even might be repeats. You will be here all day! But luckily I have a tool to help you figure it out. It is basically like wordle where the gray means the number is not in the combination, yellow means it is but wrong spot, and green means it is the correct number in the right spot.  You get 6 attempts. OKAY GOOD LUCK",
-    winMsg: "You successfully cracked the code! Looks like under the tile was 5 points. The hard work was worth it!",
+    description:
+      "It is like wordle but with numbers. Guess the 5 number combo within 6 attempts. Gray means the number is not in the combination, yellow means the number is in the combo but wrong spot, and green means correct spot",
+    instruct:
+      "It seems that this tile is locked by a number combo that is 5 numbers long with the digits going from 1-6 That means there are over 1,000 possibilities. There even might be repeats. You will be here all day! But luckily I have a tool to help you figure it out. It is basically like wordle where the gray means the number is not in the combination, yellow means it is but wrong spot, and green means it is the correct number in the right spot.  You get 6 attempts. OKAY GOOD LUCK",
+    winMsg:
+      "You successfully cracked the code! Looks like under the tile was 5 points. The hard work was worth it!",
     reward: { stat: "points", effects: 5 },
-    lossMsg: 'Oops it seems you have used up all your attempts to unlock the lock that you got locked out. In order to move on, you must pay 5 coins.',
-    loss: {stat: 'coins', effects: -5},
+    lossMsg:
+      "Oops it seems you have used up all your attempts to unlock the lock that you got locked out. In order to move on, you must pay 5 coins.",
+    loss: { stat: "coins", effects: -5 },
     component: LockPzl,
   },
   basket: {
@@ -214,12 +219,21 @@ export const fightTypes = {
     name: "Math Battle",
     description:
       "Solve these math equations to make these bosses lose hp. But if you get it wrong, you will lose hp (- |equation answer - your answer| hp)",
+      hasTimer: false, 
+    config: {
+        easy : {operators: ['+', '-'], min: 1, max: 10},
+        medium : {operators: ['+', '-', '*'], min: 1, max: 50},
+        hard : {operators: ['+', '-', '*'], min: 10, max: 100},
+    }, 
     component: MathBattle,
   },
   category: {
     name: "Category Concentration",
     description:
-      "Name as much stuff in the given category that has not been said by you or the boss in the given time.",
+      "Name as much stuff in the given category that has not been said by you or the boss in the given time. Each answer given is a hit to the boss while an invalid guess or repeated guess causes an attack to you. Win by getting at least 5 items in the category within the allotted time or getting the boss's hp to 0",
+    hasTimer: true, 
+      config: {easy: 120, medium: 60, hard: 30}, 
+    component: CategoryBattle,
   },
   intuition: {
     name: "Intuition Fruition",
@@ -236,10 +250,18 @@ export const battleBoss = {
     hit: 3,
     damage: 5,
     hp: 15,
-    reward: {stat: 'points', effects: 5}
+    reward: { stat: "points", effects: 5 },
   },
   wither: { name: "Wither", fightTypes: "intuition" },
-  herobrine: { name: "Herobrine", fightTypes: "category" },
+  herobrine: {
+    name: "Herobrine",
+    fightTypes: "category",
+    difficulty: "easy",
+    hit: 3,
+    damage: 5,
+    hp: 15,
+    reward: { stat: "points", effects: 5 },
+  },
   buffalo: { name: "Buffalo", fightTypes: "category" },
   wizard: {
     name: "Wizard",
@@ -247,7 +269,7 @@ export const battleBoss = {
     difficulty: "medium",
     hit: 10,
     damage: 20,
-    hp: 50, 
+    hp: 50,
   },
   roger: { name: "Roger", fightTypes: "intuition" },
 };

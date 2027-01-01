@@ -1,21 +1,15 @@
 import { useState } from "react";
+import { fightTypes } from "../../tileData";
 
-function genEquation(difficulty) {
+function genEquation(config) {
     const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min; 
 
     const pickOp = (op) => op[Math.floor(Math.random() * op.length)]; 
+    
+    const operation = pickOp(config.operators); 
 
-    const config = {
-        easy : {operators: ['+', '-'], min: 1, max: 10},
-        medium : {operators: ['+', '-', '*'], min: 1, max: 50},
-        hard : {operators: ['+', '-', '*'], min: 10, max: 100},
-    }
-
-    const chosen = config[difficulty]; 
-    const operation = pickOp(chosen.operators); 
-
-    let a = randInt(chosen.min, chosen.max);
-    let b = randInt(chosen.min, chosen.max);
+    let a = randInt(config.min, config.max);
+    let b = randInt(config.min, config.max);
     if (operation === '+') return {q: `${a} + ${b}`, ans: a + b};
     if (operation === '-'){
         if (a < b) [a,b] = [b,a]; 
@@ -25,8 +19,8 @@ function genEquation(difficulty) {
     return {q: `${a} * ${b}`, ans: a * b};
 }
 
-function MathBattle({boss, onHit, damage}) {
-    const [equation, setEquation] = useState(() => genEquation(boss.difficulty)); 
+function MathBattle({boss, config, onHit, damage}) {
+    const [equation, setEquation] = useState(() => genEquation(config)); 
     const [guess, setGuess] = useState('');
     const [feedback, setFeedback] = useState('');
     function handleSubmit(e) {
@@ -42,7 +36,7 @@ function MathBattle({boss, onHit, damage}) {
         }
 
         setGuess('');
-        setEquation(genEquation(boss.difficulty));
+        setEquation(genEquation(config));
     }
     return (
         <>

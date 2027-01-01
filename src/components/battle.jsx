@@ -7,6 +7,7 @@ function Battle({ player, chosen, onClose }) {
     const [result, setResult] = useState(chosen.reward);
     const fight = fightTypes[chosen.fightTypes];
     const Battle = fight.component;
+    const conf = fightTypes[chosen.fightTypes].config[chosen.difficulty];
 
     function handleHit(dmg) {
         const nextBossHP = Math.max(0, bossHp - dmg);
@@ -37,7 +38,7 @@ function Battle({ player, chosen, onClose }) {
             <>
                 <h3> Boss: {chosen.name} </h3>
                 <h4> Your HP: {playerHp} | {chosen.name}'s HP: {bossHp} </h4>
-                <Battle boss={chosen} onHit={handleHit} damage={handleDamage}/>
+                <Battle boss={chosen} config={conf} onHit={handleHit} damage={handleDamage}/>
             </>
         )}
         {screen === 'won' && (
