@@ -203,7 +203,7 @@ function CategoryBattle({ boss, config, onHit, damage }) {
 
   useEffect(() => {
     if (time === 0) {
-        onHit(boss.hp);
+        damage(boss.damage)
     }
   })
 

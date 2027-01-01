@@ -25,7 +25,7 @@ function DynamicPopup({ tileType, onClose, player, handleBuy, hostView}) {
     else if (tileType === 'battle') {
       const bossList = Object.values(battleBoss); 
       const randInt = Math.floor(Math.random()*bossList.length);
-      return bossList[2]; 
+      return bossList[3]; 
     }
   }
 
